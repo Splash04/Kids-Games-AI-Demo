@@ -1,10 +1,7 @@
+// DEMO: simplified. Omits the rollback-switch check for the excluded yard home screen.
 //
 //  HomeSettingsServiceTests.swift
 //  KidsGamesAppTests
-//
-//  The parent's yard choice (KG-095) over an in-memory SwiftData stack: the yard is on by default and
-//  with no user, turning it off is saved and read back by a fresh service, a failed save puts the
-//  choice back, and the home screen follows it under the compile-time rollback switch.
 //
 
 import Foundation
@@ -16,7 +13,6 @@ import Testing
 struct HomeSettingsServiceTests {
     private struct SaveFailed: Error {}
 
-    // Retained for the tests' lifetime: a deallocated container resets its contexts.
     private let container: ModelContainer
     private let userService: DefaultUserService
 
@@ -50,11 +46,5 @@ struct HomeSettingsServiceTests {
         let settings = HomeSettingsService(userService: userService) { throw SaveFailed() }
         #expect(!settings.setYardEnabled(false))
         #expect(settings.yardEnabled, "the yard stays on when the choice could not be saved")
-    }
-
-    @Test func homeFollowsTheSettingUnderTheRollbackSwitch() {
-        #expect(HomeScreen.current == .yard)
-        #expect(HomeScreen.resolved(yardEnabled: true) == .yard)
-        #expect(HomeScreen.resolved(yardEnabled: false) == .gameMenu)
     }
 }

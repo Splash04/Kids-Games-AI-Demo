@@ -97,6 +97,10 @@ The table below is auto-generated from `# DEMO:` banners during export.
 | `03 iOS/KidsGamesApp/Modules/Common/Art/GameIcon.swift` | The production version also renders custom vector icons for removed games. |
 | `03 iOS/KidsGamesApp/Modules/Common/Style/KGWorld.swift` | The production version also defines colour worlds for all games. |
 | `03 iOS/KidsGamesApp/Modules/GameContainer/Views/GameHostView.swift` | The production version also hosts the other game modules. |
+| `03 iOS/KidsGamesAppTests/HomeSettingsServiceTests.swift` | Omits the rollback-switch check for the excluded yard home screen. |
+| `03 iOS/KidsGamesAppTests/KGStyleSnapshotTests.swift` | Uses the demo game catalog (Puzzle) for the locked card snapshot state. |
+| `03 iOS/KidsGamesAppTests/KGStyleTests.swift` | Omits mirror assertions for excluded feature-module touch constants. |
+| `03 iOS/KidsGamesAppTests/PaymentSimulationTests.swift` | Checks subscription state directly because only the free Puzzle game ships in the demo catalog. |
 | `03 iOS/KidsGamesAppTests/RemoteConfigServiceTests.swift` | Uses only the demo game catalog (Puzzle) in assertions. |
 | `03 iOS/KidsGamesAppTests/SubscriptionPromptSnapshotTests.swift` | Uses the demo game catalog (Puzzle) for the paywall snapshot fixture. |
 | `03 iOS/KidsGamesAppTests/SubscriptionServiceTests.swift` | Checks subscription state directly because only the free Puzzle game ships in the demo catalog. |

@@ -1,23 +1,20 @@
+// DEMO: simplified. Checks subscription state directly because only the free Puzzle game ships in the demo catalog.
 //
 //  PaymentSimulationTests.swift
 //  KidsGamesAppTests
 //
-//  The DEBUG-only payment simulation (KG-096): each mode decides access, the choice is saved and
-//  `.real` forgets it, the service saves what it is set to, and — the release guarantee — no app file
-//  mentions the simulation outside an `#if DEBUG` block.
-//
 
 import Foundation
 @testable import KidsGamesApp
+import Security
 import SwiftData
 import Testing
 
 @MainActor
 struct PaymentSimulationTests {
-    // Retained for the tests' lifetime: a deallocated container resets its contexts.
+    private let key = "PaymentSimulationTests.\(UUID().uuidString)"
     private let container: ModelContainer
     private let userService: DefaultUserService
-    private let key = "PaymentSimulationTests.\(UUID().uuidString)"
 
     init() async throws {
         container = try KidsGamesStore.makeContainer(inMemoryName: UUID().uuidString)
@@ -27,8 +24,11 @@ struct PaymentSimulationTests {
 
     private func makeService(store: FakeStoreClient = FakeStoreClient()) -> DefaultSubscriptionService {
         DefaultSubscriptionService(
-            userService: userService, container: container, store: store,
-            now: { FakeStoreClient.start.addingTimeInterval(86_400) }, simulationStore: PaymentSimulationStore(key: key))
+            userService: userService,
+            container: container,
+            store: store,
+            simulationStore: PaymentSimulationStore(key: key)
+        )
     }
 
     private func service(_ mode: PaymentSimulation, store: FakeStoreClient = FakeStoreClient()) -> DefaultSubscriptionService {
@@ -40,17 +40,16 @@ struct PaymentSimulationTests {
     @Test func eachModeDecidesAccess() async {
         defer { PaymentSimulationStore(key: key).save(.real) }
         #expect(service(.free).canAccessGame(.puzzle), "a free game stays open")
-        #expect(!service(.real).canAccessGame(.runner), "real follows the store: nothing bought")
+        #expect(!service(.real).isSubscriptionActive, "real follows the store: nothing bought")
         #expect(service(.real).canAccessGame(.puzzle))
-        #expect(service(.subscribed).canAccessGame(.runner))
         #expect(service(.subscribed).isSubscriptionActive)
         let paid = FakeStoreClient()
         paid.entitlements = [FakeStoreClient.monthly()]
         let subscribed = service(.free, store: paid)
         await subscribed.refresh()
-        #expect(!subscribed.canAccessGame(.runner), "free locks a paid game even with a real subscription")
+        #expect(!subscribed.isSubscriptionActive, "free locks subscription state even with a real subscription")
         subscribed.simulation = .real
-        #expect(subscribed.canAccessGame(.runner))
+        #expect(subscribed.isSubscriptionActive)
     }
 
     @Test func theChoiceIsSavedAndRealForgetsIt() {
@@ -78,7 +77,6 @@ struct PaymentSimulationTests {
         #expect(PaymentSimulationStore().load() == .real)
     }
 
-    /// The release guarantee: every mention of the simulation in app code sits inside `#if DEBUG`.
     @Test func theSimulationIsOnlyEverCompiledForDebug() throws {
         let appRoot = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()
@@ -96,9 +94,6 @@ struct PaymentSimulationTests {
         #expect(violations.isEmpty, "mentioned outside #if DEBUG: \(violations)")
     }
 
-    /// 1-based line numbers that mention the simulation while not inside an `#if DEBUG` branch. Each
-    /// `#if` pushes whether its branch is DEBUG; `#else`/`#elseif` flips a DEBUG branch to release.
-    /// Comment lines are not compiled, so they never count.
     nonisolated static func releaseMentions(in lines: [String]) -> [Int] {
         var branches: [Bool] = []
         var found: [Int] = []
