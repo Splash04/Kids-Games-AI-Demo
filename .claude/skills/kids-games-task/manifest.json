@@ -1,0 +1,21 @@
+{
+  "sandbox": {
+    "with_skills": [
+      "load-task",
+      "start-branch",
+      "plan-task",
+      "verify-change",
+      "update-repo-map",
+      "commit-change",
+      "review-change",
+      "publish-change",
+      "capture-decision"
+    ],
+    "overlays": [
+      "task-flow"
+    ],
+    "include_scripts": [
+      "scripts/agent/pr_gate.sh"
+    ]
+  }
+}

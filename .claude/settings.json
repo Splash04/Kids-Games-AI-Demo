@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Edit(.env)",
+      "Read(.env.local)",
+      "Edit(.env.local)",
+      "Read(**/*.local.xcconfig)",
+      "Edit(**/*.local.xcconfig)",
+      "Read(**/*.p8)",
+      "Edit(**/*.p8)",
+      "Read(**/*.pem)",
+      "Edit(**/*.pem)",
+      "Read(**/*.key)",
+      "Edit(**/*.key)",
+      "Edit(.claude/settings.json)",
+      "Edit(.claude/hooks/**)",
+      "Edit(.agents/hooks.json)",
+      "Edit(scripts/agent/antigravity_guard.py)",
+      "Edit(scripts/agent/secret_scan.sh)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|NotebookEdit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${CLAUDE_PROJECT_DIR}/.claude/hooks/deny_private_files.py",
+            "timeout": 10,
+            "statusMessage": "checking private-file guardrail"
+          }
+        ]
+      }
+    ]
+  }
+}

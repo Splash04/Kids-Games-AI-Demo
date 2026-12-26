@@ -1,0 +1,48 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "The iOS microphone prompt (KG-070), asked only from the parent area.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Hund hört zu und wiederholt, was dein Kind sagt. Der Ton bleibt auf dem Gerät und wird nicht gespeichert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dog listens and repeats what your child says. The sound stays on this device and is never saved."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El perro escucha y repite lo que dice tu hijo. El sonido se queda en el dispositivo y nunca se guarda."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le chien écoute et répète ce que dit votre enfant. Le son reste sur l’appareil et n’est jamais conservé."
+          }
+        },
+        "pt" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O cachorro escuta e repete o que a criança diz. O som fica no aparelho e nunca é salvo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Собака слушает и повторяет, что говорит ребёнок. Звук остаётся на устройстве и не сохраняется."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

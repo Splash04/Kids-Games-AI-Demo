@@ -1,0 +1,247 @@
+name: iOS CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - "03 iOS/**"
+      - "scripts/agent/run_check.sh"
+      - "scripts/agent/concurrency_check.sh"
+      - "scripts/agent/sim.sh"
+      - "scripts/agent/project.conf"
+      - "scripts/agent/snapshot.conf"
+      - "scripts/agent/snapshots.sh"
+      - "scripts/agent/snapshot_lock.py"
+      - "scripts/agent/xcode.sh"
+      - ".swiftlint.yml"
+      - ".github/workflows/ios-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "03 iOS/**"
+      - "scripts/agent/run_check.sh"
+      - "scripts/agent/concurrency_check.sh"
+      - "scripts/agent/sim.sh"
+      - "scripts/agent/project.conf"
+      - "scripts/agent/snapshot.conf"
+      - "scripts/agent/snapshots.sh"
+      - "scripts/agent/snapshot_lock.py"
+      - "scripts/agent/xcode.sh"
+      - ".swiftlint.yml"
+      - ".github/workflows/ios-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ (github.event.action == 'labeled' && github.event.label.name != 'run-ios-ci') && 'ignored-label' || 'active' }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build, CI unit tests & concurrency
+    # Private repo: label `run-ios-ci` or manual dispatch only (saves macOS pool).
+    # Public demo repo: set repo variable IOS_CI_ALWAYS=true to run on every PR and push to main.
+    if: >-
+      (github.event.action != 'labeled' || github.event.label.name == 'run-ios-ci') && (
+        github.event_name == 'workflow_dispatch' ||
+        vars.IOS_CI_ALWAYS == 'true' ||
+        contains(github.event.pull_request.labels.*.name, 'run-ios-ci')
+      )
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select latest stable Xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
+      - name: Setup mise tools (SwiftLint)
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          install: true
+          cache: true
+          install_args: "swiftlint"
+
+      - name: Cache SwiftPM packages in DerivedData
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData/*/SourcePackages
+          key: ${{ runner.os }}-spm-${{ hashFiles('03 iOS/KidsGamesApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', '03 iOS/Packages/KidsGamesAPIClient/Package.swift') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+
+      - name: Select available iPhone simulator
+        run: |
+          set -euo pipefail
+          udid=$(python3 - <<'PY'
+          import json, subprocess
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"], text=True))
+          preferred = ("iPhone 17 Pro", "iPhone 16 Pro", "iPhone 16", "iPhone 15 Pro", "iPhone 15")
+          candidates = []
+          for rt, devs in data.get("devices", {}).items():
+              if "SimRuntime.iOS-" not in rt:
+                  continue
+              for d in devs:
+                  if d.get("isAvailable") and d.get("name", "").startswith("iPhone"):
+                      candidates.append((rt, d["name"], d["udid"]))
+          for name in preferred:
+              matches = sorted((rt, u) for rt, n, u in candidates if n == name)
+              if matches:
+                  print(matches[-1][1])
+                  raise SystemExit(0)
+          if not candidates:
+              raise SystemExit("No available iPhone simulator found on runner")
+          print(sorted(candidates)[-1][2])
+          PY
+          )
+          echo "Selected simulator UDID: ${udid}"
+          echo "KG_SIM_UDID=${udid}" >> "$GITHUB_ENV"
+
+      - name: Build (strict concurrency)
+        run: ./scripts/agent/run_check.sh build
+
+      - name: Run unit tests (CI test plan — no snapshots or UI smoke)
+        env:
+          TEST_PLAN: CI
+        run: ./scripts/agent/run_check.sh test
+
+      - name: Run concurrency check
+        run: ./scripts/agent/run_check.sh concurrency
+
+      - name: Upload iOS CI logs on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ios-ci-logs
+          path: |
+            .tmp/agent/*.log
+            .tmp/test.xcresult
+          retention-days: 7
+          if-no-files-found: ignore
+
+  snapshots:
+    name: Snapshot diff (base vs head)
+    # Private repo: label `run-ios-ci` or manual dispatch only (saves macOS pool).
+    # Public demo repo: set repo variable IOS_CI_ALWAYS=true to run on every PR and push to main.
+    if: >-
+      (github.event.action != 'labeled' || github.event.label.name == 'run-ios-ci') && (
+        github.event_name == 'workflow_dispatch' ||
+        vars.IOS_CI_ALWAYS == 'true' ||
+        contains(github.event.pull_request.labels.*.name, 'run-ios-ci')
+      )
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository (full history for base merge-base)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select latest stable Xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
+      - name: Cache SwiftPM packages in DerivedData
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Developer/Xcode/DerivedData/*/SourcePackages
+          key: ${{ runner.os }}-spm-${{ hashFiles('03 iOS/KidsGamesApp.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved', '03 iOS/Packages/KidsGamesAPIClient/Package.swift') }}
+          restore-keys: |
+            ${{ runner.os }}-spm-
+
+      - name: Select available iPhone simulator
+        run: |
+          set -euo pipefail
+          udid=$(python3 - <<'PY'
+          import json, subprocess
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"], text=True))
+          preferred = ("iPhone 17 Pro", "iPhone 16 Pro", "iPhone 16", "iPhone 15 Pro", "iPhone 15")
+          candidates = []
+          for rt, devs in data.get("devices", {}).items():
+              if "SimRuntime.iOS-" not in rt:
+                  continue
+              for d in devs:
+                  if d.get("isAvailable") and d.get("name", "").startswith("iPhone"):
+                      candidates.append((rt, d["name"], d["udid"]))
+          for name in preferred:
+              matches = sorted((rt, u) for rt, n, u in candidates if n == name)
+              if matches:
+                  print(matches[-1][1])
+                  raise SystemExit(0)
+          if not candidates:
+              raise SystemExit("No available iPhone simulator found on runner")
+          print(sorted(candidates)[-1][2])
+          PY
+          )
+          echo "Selected simulator UDID: ${udid}"
+          echo "KG_SIM_UDID=${udid}" >> "$GITHUB_ENV"
+
+      - name: Render base commit snapshot baselines
+        run: ./scripts/agent/snapshots.sh --ci baseline
+
+      - name: Verify head snapshots against base baselines
+        id: verify
+        run: |
+          set -uo pipefail
+          out="$RUNNER_TEMP/snapshots-verify.out"
+          ./scripts/agent/snapshots.sh --ci verify | tee "$out"
+          rc=${PIPESTATUS[0]}
+          if find .tmp/snapshots/failures -type f -name '*.png' -print -quit 2>/dev/null | grep -q .; then
+            echo "has_diffs=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_diffs=false" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$rc"
+
+      - name: Write snapshot summary
+        if: always()
+        run: |
+          out="$RUNNER_TEMP/snapshots-verify.out"
+          {
+            echo "## Snapshot Comparison (base vs head)"
+            echo ""
+            if [ -f "$out" ]; then
+              rows=$(grep -E '^(MATCH|CHANGED|UNEXPECTED|NEW|NOT RUN):' "$out" || true)
+              if [ -n "$rows" ]; then
+                echo "| Status | Suite |"
+                echo "| --- | --- |"
+                while IFS= read -r line; do
+                  status="${line%%:*}"
+                  suite=$(printf '%s' "${line#*:}" | xargs)
+                  echo "| \`${status}\` | \`${suite}\` |"
+                done <<< "$rows"
+                echo ""
+              else
+                echo "No per-suite results were emitted (snapshot render may have failed before comparing)."
+                echo ""
+                echo '```'
+                tail -n 30 "$out"
+                echo '```'
+                echo ""
+              fi
+              grep '^VERDICT:' "$out" || true
+            else
+              echo "Snapshot verify did not produce output (baseline step may have failed)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload snapshot diffs or logs for review
+        if: always() && (steps.verify.outputs.has_diffs == 'true' || failure())
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: snapshot-diffs
+          path: |
+            .tmp/snapshots/failures
+            .tmp/snapshots/*.log
+          retention-days: 7
+          if-no-files-found: ignore

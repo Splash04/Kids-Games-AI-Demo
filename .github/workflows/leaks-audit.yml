@@ -1,0 +1,27 @@
+# DEMO: simplified. The production version also runs offline parity test suites for the built-in secret regex engine.
+name: Leaks Audit
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secret-audit:
+    name: History secret audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository (full history)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run secret audit
+        run: bash scripts/ci/secret_audit.sh

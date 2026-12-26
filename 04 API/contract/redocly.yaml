@@ -1,0 +1,53 @@
+extends:
+  - recommended
+
+rules:
+  operation-operationId: error
+  operation-4xx-response: error
+  no-unused-components: error
+  operation-description: warn
+  security-defined: error
+  no-ambiguous-paths: error
+  # Kids-Games API is proprietary and not publicly licensed.
+  info-license: off
+  # Enforce strict request schemas so unknown fields cannot slip past privacy checks.
+  # Response schemas stay open so future additive fields remain backward-compatible.
+  rule/request-additional-properties-false:
+    subject:
+      type: RequestBody
+      property: content
+    severity: error
+    message: Inline request body schemas must set additionalProperties to false (or $ref a strict request schema).
+    assertions:
+      schema:
+        type: object
+        properties:
+          application/json:
+            type: object
+            additionalProperties: true
+            properties:
+              schema:
+                anyOf:
+                  - type: object
+                    properties:
+                      additionalProperties:
+                        const: false
+                    required:
+                      - additionalProperties
+                  - type: object
+                    properties:
+                      $ref:
+                        type: string
+                        pattern: '^#/components/schemas/.+'
+                    required:
+                      - $ref
+  rule/named-request-additional-properties-false:
+    subject:
+      type: Schema
+      property: additionalProperties
+      matchParentKeys: '/(Request|Submission|InsightItem)$/'
+    severity: error
+    message: Request component schemas must set additionalProperties to false.
+    assertions:
+      defined: true
+      const: false

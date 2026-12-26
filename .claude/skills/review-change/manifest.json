@@ -1,0 +1,6 @@
+{
+  "sandbox": {
+    "include_scripts": ["scripts/agent/independent_review.sh", "scripts/agent/sanitize_log.sh",
+                        "scripts/agent/review_report.sh", "scripts/agent/review_triage.py"]
+  }
+}

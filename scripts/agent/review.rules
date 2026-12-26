@@ -1,0 +1,9 @@
+# DEMO: simplified. The production version also loads additional checklist modules and ranks findings by historical signal.
+Concurrency:
+- Every continuation (with*Continuation, AsyncStream.Continuation) resumes or finishes exactly once on all paths including cancellation.
+- Long-lived Tasks are stored and cancelled when their owner ends.
+
+API, generated code, and schema:
+- In 04 API/supabase/migrations/*.sql: new tables enable Row Level Security with explicit policies; SECURITY DEFINER functions pin SET search_path = ''.
+- Generated sources (KidsGamesAPIClient and _shared/*.gen.ts) change only through openapi.yaml and scripts/api/codegen.sh — never hand edits.
+- Frozen SchemaV*.swift files remain immutable; model changes add a new version.

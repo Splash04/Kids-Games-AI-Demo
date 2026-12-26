@@ -1,0 +1,9 @@
+// API configuration defaults for Kids-Games.
+// Empty values disable the API cleanly; gameplay and parent features remain offline-first.
+// Create gitignored API.local.xcconfig (or run `scripts/api/local.sh env`) to point at a stack.
+// Note: Xcode treats `//` as a comment in .xcconfig — escape URLs as `https:/$()/host`.
+
+KG_API_BASE_URL =
+KG_API_PUBLISHABLE_KEY =
+
+#include? "API.local.xcconfig"

@@ -1,0 +1,1118 @@
+openapi: 3.1.0
+info:
+  title: Kids-Games API
+  version: 1.2.0
+  summary: Optional, privacy-safe Supabase Edge Functions API for Kids-Games.
+  description: |
+    Single source of truth for the Kids-Games backend under `04 API/`.
+    Every child-facing feature works offline without this API. No child personal
+    data, accounts, or device identifiers are accepted by any operation.
+  contact:
+    name: Kids-Games Maintainers
+    url: https://github.com/Splash04/Kids-Games
+
+servers:
+  - url: "{base}/functions/v1"
+    description: Supabase Edge Functions base URL
+    variables:
+      base:
+        default: https://example.supabase.co
+        description: Supabase project origin (hosted project URL, or local stack URL via API.local.xcconfig)
+
+security:
+  - apikey: []
+    bearerAuth: []
+
+tags:
+  - name: ops
+    description: Service health and keep-alive checks
+  - name: config
+    description: Remote feature flags and minimum supported app version
+  - name: packs
+    description: Content pack catalog and signed asset downloads
+  - name: entitlements
+    description: Subscription verification and short-lived entitlement tokens
+  - name: insights
+    description: Opt-in anonymous weekly binned parent insights
+  - name: feedback
+    description: Parent-consented feedback delivery and deletion
+
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      tags:
+        - ops
+      summary: Service and database health check
+      description: Touches the database to verify connectivity and keep the free-tier project active.
+      responses:
+        "200":
+          description: Service is reachable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              examples:
+                ok:
+                  summary: Database healthy
+                  value:
+                    status: ok
+                    db: ok
+                    version: 1.0.0
+                dbDown:
+                  summary: Database degraded
+                  value:
+                    status: ok
+                    db: down
+                    version: 1.0.0
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /config:
+    get:
+      operationId: getConfig
+      tags:
+        - config
+      summary: Fetch remote configuration
+      description: Returns minimum supported app version, cache TTL, feature flags, and game availability.
+      parameters:
+        - name: platform
+          in: query
+          required: true
+          description: Client platform identifier
+          schema:
+            type: string
+            enum:
+              - ios
+          example: ios
+        - name: appVersion
+          in: query
+          required: true
+          description: Client semantic version string
+          schema:
+            $ref: "#/components/schemas/SemVer"
+          example: 1.2.0
+      responses:
+        "200":
+          description: Current remote configuration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RemoteConfig"
+              examples:
+                default:
+                  summary: Standard config
+                  value:
+                    minimumSupportedVersion: 1.0.0
+                    ttlSeconds: 3600
+                    features:
+                      contentPacks: true
+                      parentInsights: true
+                    games:
+                      puzzle:
+                        enabled: true
+                      bubbleGarden:
+                        enabled: true
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /packs:
+    get:
+      operationId: listPacks
+      tags:
+        - packs
+      summary: List available content packs
+      description: Returns the pack catalog for a game. Unlock conditions are evaluated on device.
+      parameters:
+        - name: game
+          in: query
+          required: true
+          description: Game identifier
+          schema:
+            $ref: "#/components/schemas/GameId"
+          example: puzzle
+      responses:
+        "200":
+          description: Pack catalog
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PackListResponse"
+              examples:
+                puzzleCatalog:
+                  summary: Starter, unlockable, and premium Puzzle packs
+                  value:
+                    packs:
+                      - id: starter
+                        game: puzzle
+                        version: 1
+                        title:
+                          en: Animals (Starter)
+                          ru: Животные (базовый)
+                        tier: free
+                        unlock:
+                          type: none
+                        assetCount: 4
+                        sizeBytes: 512000
+                        thumbnailPath: starter/thumb.png
+                      - id: garden-friends
+                        game: puzzle
+                        version: 1
+                        title:
+                          en: Garden Friends
+                          ru: Друзья сада
+                        tier: free
+                        unlock:
+                          type: levelsCompleted
+                          value: 5
+                        assetCount: 8
+                        sizeBytes: 768000
+                        thumbnailPath: garden-friends/thumb.png
+                      - id: ocean-premium
+                        game: puzzle
+                        version: 1
+                        title:
+                          en: Ocean
+                          ru: Океан
+                        tier: premium
+                        unlock:
+                          type: none
+                        productId: kidsgames.premium.monthly
+                        productIds:
+                          - kidsgames.premium.monthly
+                          - kidsgames.premium.yearly
+                        freeWindow:
+                          start: "2026-12-20T00:00:00Z"
+                          end: "2027-01-10T00:00:00Z"
+                        assetCount: 8
+                        sizeBytes: 1024000
+                        thumbnailPath: ocean-premium/thumb.png
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /packs/{packId}/download:
+    post:
+      operationId: downloadPack
+      tags:
+        - packs
+      summary: Mint signed asset URLs for one pack version
+      description: Premium packs require a valid short-lived entitlement token from verifyEntitlement unless the pack is inside an active server-side freeWindow.
+      parameters:
+        - name: packId
+          in: path
+          required: true
+          description: Pack slug identifier
+          schema:
+            $ref: "#/components/schemas/PackId"
+          example: starter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DownloadRequest"
+            examples:
+              freePack:
+                summary: Free pack download request
+                value:
+                  version: 1
+              premiumPack:
+                summary: Premium pack download request with entitlement token
+                value:
+                  version: 1
+                  entitlementToken: example-entitlement-token
+      responses:
+        "200":
+          description: Signed pack manifest
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PackManifest"
+              examples:
+                manifest:
+                  summary: Pack manifest with signed URLs
+                  value:
+                    packId: starter
+                    version: 1
+                    expiresAt: "2026-12-21T12:10:00Z"
+                    assets:
+                      - id: bear
+                        url: https://example.supabase.co/storage/v1/object/sign/content-packs/starter/1/bear.png?token=signed-example
+                        sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+                        sizeBytes: 128000
+                        accessibilityLabel:
+                          en: Friendly brown bear
+                          ru: Добрый бурый медведь
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "403":
+          $ref: "#/components/responses/EntitlementRequired"
+        "404":
+          description: Pack or requested version not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                unknownPack:
+                  summary: Pack does not exist
+                  value:
+                    error:
+                      code: unknown_pack
+                      message: Unknown pack identifier.
+                unknownVersion:
+                  summary: Version does not exist for pack
+                  value:
+                    error:
+                      code: unknown_version
+                      message: Unknown pack version.
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /entitlements/verify:
+    post:
+      operationId: verifyEntitlement
+      tags:
+        - entitlements
+      summary: Verify a subscription transaction and mint an entitlement token
+      description: |
+        Accepts a StoreKit 2 JWS transaction string. The mock verifier decodes the
+        payload (product id, expiry) without verifying Apple's signature; the token
+        is valid for 15 minutes and carries no install or user identifier.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyRequest"
+            examples:
+              subscriptionJws:
+                summary: StoreKit 2 JWS payload
+                value:
+                  transaction: example-storekit-jws-transaction
+      responses:
+        "200":
+          description: Short-lived entitlement token issued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyResponse"
+              examples:
+                verified:
+                  summary: Active subscription entitlement
+                  value:
+                    entitlementToken: example-entitlement-token
+                    productIds:
+                      - kidsgames.premium.monthly
+                    expiresAt: "2026-12-21T12:15:00Z"
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "422":
+          $ref: "#/components/responses/InvalidTransaction"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /insights:
+    post:
+      operationId: submitInsights
+      tags:
+        - insights
+      summary: Submit opt-in anonymous weekly binned insights
+      description: |
+        Accepts binned aggregates for the current or previous ISO week only.
+        The nonce makes retries idempotent and is deleted with the row after 8 weeks.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InsightsSubmission"
+            examples:
+              weeklyBins:
+                summary: Two weekly insight metrics
+                value:
+                  week: 2026-W51
+                  items:
+                    - metric: activeDays
+                      bin: 3-4
+                    - metric: puzzleLevels
+                      bin: 3-5
+                  nonce: 550e8400-e29b-41d4-a716-446655440000
+      responses:
+        "202":
+          description: Submission accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InsightsAcceptedResponse"
+              examples:
+                accepted:
+                  summary: Insights recorded
+                  value:
+                    accepted: true
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "422":
+          $ref: "#/components/responses/WeekOutOfRange"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /insights/band:
+    get:
+      operationId: getInsightBand
+      tags:
+        - insights
+      summary: Get percentile band for a weekly metric bin
+      description: |
+        Returns `notEnoughData` when the cohort is smaller than INSIGHTS_MIN_COHORT (20).
+        `top1` requires at least 100 submissions. `cohortSize` is rounded down to the nearest 10.
+      parameters:
+        - name: metric
+          in: query
+          required: true
+          description: Metric identifier
+          schema:
+            $ref: "#/components/schemas/InsightMetric"
+          example: activeDays
+        - name: week
+          in: query
+          required: true
+          description: ISO week identifier (YYYY-Www)
+          schema:
+            $ref: "#/components/schemas/IsoWeek"
+          example: 2026-W51
+        - name: bin
+          in: query
+          required: true
+          description: Metric bin matching the selected metric
+          schema:
+            type: string
+            enum:
+              - "0"
+              - 1-2
+              - 3-4
+              - 5-7
+              - 3-5
+              - 6-10
+              - "11+"
+          example: 3-4
+      responses:
+        "200":
+          description: Cohort percentile band
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InsightBand"
+              examples:
+                top25:
+                  summary: Sufficient cohort size
+                  value:
+                    metric: activeDays
+                    week: 2026-W51
+                    band: top25
+                    cohortSize: 40
+                notEnoughData:
+                  summary: Below minimum cohort threshold
+                  value:
+                    metric: activeDays
+                    week: 2026-W51
+                    band: notEnoughData
+                    cohortSize: 10
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "422":
+          $ref: "#/components/responses/WeekOutOfRange"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /feedback:
+    post:
+      operationId: submitFeedback
+      tags:
+        - feedback
+      summary: Submit parent-consented feedback
+      description: |
+        Accepts a parent-consented feedback item with idempotency key `feedbackId`.
+        Device info is strictly limited to optional app version and OS version strings.
+        No IP addresses, user agents, device models, or child data are stored or logged.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeedbackSubmission"
+            examples:
+              bugReport:
+                summary: Parent-consented bug report
+                value:
+                  feedbackId: 660e8400-e29b-41d4-a716-446655440000
+                  feedbackType: bug_report
+                  title: Audio stutter in Puzzle
+                  message: Short pause when placing a tile.
+                  consent: true
+                  appVersion: 1.0.0
+                  osVersion: iOS 18.2
+      responses:
+        "202":
+          description: Feedback accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedbackAcceptedResponse"
+              examples:
+                accepted:
+                  summary: Feedback recorded
+                  value:
+                    accepted: true
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /feedback/{feedbackId}:
+    delete:
+      operationId: deleteFeedback
+      tags:
+        - feedback
+      summary: Delete a previously submitted feedback item
+      description: |
+        Deletes a feedback item identified by its random client-generated UUID.
+        Idempotent: deleting an unknown or already-deleted ID returns `{ deleted: true }`.
+      parameters:
+        - name: feedbackId
+          in: path
+          required: true
+          description: Client-generated feedback UUID
+          schema:
+            type: string
+            format: uuid
+          example: 660e8400-e29b-41d4-a716-446655440000
+      responses:
+        "200":
+          description: Feedback deleted (or already absent)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeedbackDeletedResponse"
+              examples:
+                deleted:
+                  summary: Feedback deleted
+                  value:
+                    deleted: true
+        "400":
+          $ref: "#/components/responses/InvalidRequest"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+components:
+  securitySchemes:
+    apikey:
+      type: apiKey
+      in: header
+      name: apikey
+      description: Supabase publishable (anon) key
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Supabase publishable (anon) key sent as Authorization Bearer token
+
+  responses:
+    InvalidRequest:
+      description: Request parameters or JSON body failed validation
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            invalidRequest:
+              summary: Validation error
+              value:
+                error:
+                  code: invalid_request
+                  message: Request validation failed.
+    EntitlementRequired:
+      description: Premium pack requested without a valid entitlement token
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            entitlementRequired:
+              summary: Missing or expired entitlement token
+              value:
+                error:
+                  code: entitlement_required
+                  message: A valid entitlement token is required for this pack.
+    InvalidTransaction:
+      description: StoreKit transaction payload could not be verified
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            invalidTransaction:
+              summary: Invalid or expired transaction
+              value:
+                error:
+                  code: invalid_transaction
+                  message: Transaction could not be verified.
+    WeekOutOfRange:
+      description: ISO week is outside the current or previous week window
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            weekOutOfRange:
+              summary: Week outside allowed range
+              value:
+                error:
+                  code: week_out_of_range
+                  message: Week must be the current or previous ISO week.
+    MethodNotAllowed:
+      description: HTTP method is not supported for this endpoint
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            methodNotAllowed:
+              summary: Method not allowed
+              value:
+                error:
+                  code: method_not_allowed
+                  message: Method not allowed.
+    InternalError:
+      description: Unexpected server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            internal:
+              summary: Internal server error
+              value:
+                error:
+                  code: internal
+                  message: Internal server error.
+
+  schemas:
+    SemVer:
+      type: string
+      pattern: "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+      description: Semantic version string (MAJOR.MINOR.PATCH)
+
+    IsoWeek:
+      type: string
+      pattern: "^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$"
+      description: ISO 8601 week identifier (YYYY-Www)
+
+    GameId:
+      type: string
+      enum:
+        - puzzle
+
+    PackId:
+      type: string
+      pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      minLength: 1
+      maxLength: 64
+
+    LocalizedText:
+      type: object
+      description: Map of BCP 47 language code to localized text
+      additionalProperties:
+        type: string
+
+    ErrorCode:
+      type: string
+      enum:
+        - invalid_request
+        - unknown_pack
+        - unknown_version
+        - entitlement_required
+        - invalid_transaction
+        - week_out_of_range
+        - not_found
+        - method_not_allowed
+        - internal
+
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required:
+            - code
+            - message
+          properties:
+            code:
+              $ref: "#/components/schemas/ErrorCode"
+            message:
+              type: string
+
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - db
+        - version
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+        db:
+          type: string
+          enum:
+            - ok
+            - down
+        version:
+          $ref: "#/components/schemas/SemVer"
+
+    RemoteConfigFeatures:
+      type: object
+      additionalProperties: false
+      required:
+        - contentPacks
+        - parentInsights
+      properties:
+        contentPacks:
+          type: boolean
+        parentInsights:
+          type: boolean
+
+    GameAvailability:
+      type: object
+      additionalProperties: false
+      required:
+        - enabled
+      properties:
+        enabled:
+          type: boolean
+
+    RemoteConfig:
+      type: object
+      additionalProperties: false
+      required:
+        - minimumSupportedVersion
+        - ttlSeconds
+        - features
+        - games
+      properties:
+        minimumSupportedVersion:
+          $ref: "#/components/schemas/SemVer"
+        ttlSeconds:
+          type: integer
+          minimum: 300
+          maximum: 86400
+        features:
+          $ref: "#/components/schemas/RemoteConfigFeatures"
+        games:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/GameAvailability"
+
+    PackUnlockNone:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+      properties:
+        type:
+          type: string
+          enum:
+            - none
+
+    PackUnlockLevelsCompleted:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - value
+      properties:
+        type:
+          type: string
+          enum:
+            - levelsCompleted
+        value:
+          type: integer
+          minimum: 1
+
+    PackUnlock:
+      oneOf:
+        - $ref: "#/components/schemas/PackUnlockNone"
+        - $ref: "#/components/schemas/PackUnlockLevelsCompleted"
+      discriminator:
+        propertyName: type
+        mapping:
+          none: "#/components/schemas/PackUnlockNone"
+          levelsCompleted: "#/components/schemas/PackUnlockLevelsCompleted"
+
+    FreeWindow:
+      type: object
+      required:
+        - start
+        - end
+      description: Server-evaluated UTC window [start, end) during which a premium pack may be downloaded without an entitlement token.
+      properties:
+        start:
+          type: string
+          format: date-time
+        end:
+          type: string
+          format: date-time
+
+    PackSummary:
+      type: object
+      required:
+        - id
+        - game
+        - version
+        - title
+        - tier
+        - unlock
+        - assetCount
+        - sizeBytes
+        - thumbnailPath
+      properties:
+        id:
+          $ref: "#/components/schemas/PackId"
+        game:
+          $ref: "#/components/schemas/GameId"
+        version:
+          type: integer
+          minimum: 1
+        title:
+          $ref: "#/components/schemas/LocalizedText"
+        tier:
+          type: string
+          enum:
+            - free
+            - premium
+        unlock:
+          $ref: "#/components/schemas/PackUnlock"
+        productId:
+          type: string
+          description: Primary subscription product id for premium packs (e.g. kidsgames.premium.monthly)
+        productIds:
+          type: array
+          description: All subscription product ids that include this premium pack
+          items:
+            type: string
+        freeWindow:
+          $ref: "#/components/schemas/FreeWindow"
+        assetCount:
+          type: integer
+          minimum: 0
+        sizeBytes:
+          type: integer
+          minimum: 0
+        thumbnailPath:
+          type: string
+
+    PackListResponse:
+      type: object
+      required:
+        - packs
+      properties:
+        packs:
+          type: array
+          items:
+            $ref: "#/components/schemas/PackSummary"
+
+    DownloadRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - version
+      properties:
+        version:
+          type: integer
+          minimum: 1
+        entitlementToken:
+          type: string
+          minLength: 1
+
+    PackAsset:
+      type: object
+      required:
+        - id
+        - url
+        - sha256
+        - sizeBytes
+        - accessibilityLabel
+      properties:
+        id:
+          type: string
+          minLength: 1
+        url:
+          type: string
+          format: uri
+        sha256:
+          type: string
+          pattern: "^[0-9a-f]{64}$"
+        sizeBytes:
+          type: integer
+          minimum: 0
+        accessibilityLabel:
+          $ref: "#/components/schemas/LocalizedText"
+
+    PackManifest:
+      type: object
+      required:
+        - packId
+        - version
+        - expiresAt
+        - assets
+      properties:
+        packId:
+          $ref: "#/components/schemas/PackId"
+        version:
+          type: integer
+          minimum: 1
+        expiresAt:
+          type: string
+          format: date-time
+        assets:
+          type: array
+          items:
+            $ref: "#/components/schemas/PackAsset"
+
+    VerifyRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - transaction
+      properties:
+        transaction:
+          type: string
+          minLength: 1
+          description: StoreKit 2 JWS string of the current subscription transaction
+
+    VerifyResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - entitlementToken
+        - productIds
+        - expiresAt
+      properties:
+        entitlementToken:
+          type: string
+          minLength: 1
+        productIds:
+          type: array
+          items:
+            type: string
+        expiresAt:
+          type: string
+          format: date-time
+
+    InsightMetric:
+      type: string
+      enum:
+        - activeDays
+        - puzzleLevels
+
+    ActiveDaysInsightItem:
+      type: object
+      additionalProperties: false
+      required:
+        - metric
+        - bin
+      properties:
+        metric:
+          type: string
+          enum:
+            - activeDays
+        bin:
+          type: string
+          enum:
+            - "0"
+            - 1-2
+            - 3-4
+            - 5-7
+
+    PuzzleLevelsInsightItem:
+      type: object
+      additionalProperties: false
+      required:
+        - metric
+        - bin
+      properties:
+        metric:
+          type: string
+          enum:
+            - puzzleLevels
+        bin:
+          type: string
+          enum:
+            - "0"
+            - 1-2
+            - 3-5
+            - 6-10
+            - "11+"
+
+    InsightItem:
+      oneOf:
+        - $ref: "#/components/schemas/ActiveDaysInsightItem"
+        - $ref: "#/components/schemas/PuzzleLevelsInsightItem"
+      discriminator:
+        propertyName: metric
+        mapping:
+          activeDays: "#/components/schemas/ActiveDaysInsightItem"
+          puzzleLevels: "#/components/schemas/PuzzleLevelsInsightItem"
+
+    InsightsSubmission:
+      type: object
+      additionalProperties: false
+      required:
+        - week
+        - items
+        - nonce
+      properties:
+        week:
+          $ref: "#/components/schemas/IsoWeek"
+        items:
+          type: array
+          minItems: 1
+          maxItems: 10
+          items:
+            $ref: "#/components/schemas/InsightItem"
+        nonce:
+          type: string
+          format: uuid
+
+    InsightsAcceptedResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - accepted
+      properties:
+        accepted:
+          type: boolean
+          enum:
+            - true
+
+    InsightBandValue:
+      type: string
+      enum:
+        - top1
+        - top10
+        - top25
+        - typical
+        - notEnoughData
+
+    InsightBand:
+      type: object
+      additionalProperties: false
+      required:
+        - metric
+        - week
+        - band
+        - cohortSize
+      properties:
+        metric:
+          $ref: "#/components/schemas/InsightMetric"
+        week:
+          $ref: "#/components/schemas/IsoWeek"
+        band:
+          $ref: "#/components/schemas/InsightBandValue"
+        cohortSize:
+          type: integer
+          minimum: 0
+          multipleOf: 10
+
+    FeedbackType:
+      type: string
+      enum:
+        - bug_report
+        - feature_request
+        - general
+
+    FeedbackSubmission:
+      type: object
+      additionalProperties: false
+      required:
+        - feedbackId
+        - feedbackType
+        - title
+        - message
+        - consent
+      properties:
+        feedbackId:
+          type: string
+          format: uuid
+        feedbackType:
+          $ref: "#/components/schemas/FeedbackType"
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        message:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        consent:
+          type: boolean
+          enum:
+            - true
+        appVersion:
+          type: string
+          minLength: 1
+          maxLength: 32
+        osVersion:
+          type: string
+          minLength: 1
+          maxLength: 32
+
+    FeedbackAcceptedResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - accepted
+      properties:
+        accepted:
+          type: boolean
+          enum:
+            - true
+
+    FeedbackDeletedResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - deleted
+      properties:
+        deleted:
+          type: boolean
+          enum:
+            - true

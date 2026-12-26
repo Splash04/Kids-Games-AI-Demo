@@ -1,0 +1,118 @@
+name: Contract Sync
+
+on:
+  pull_request:
+    paths:
+      - "04 API/contract/openapi.yaml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Regenerate Swift & TS clients
+    # Fork PRs cannot receive secrets; skip and let api-ci's codegen drift check explain what to run.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    # Pin ubuntu-24.04 because swift-actions/setup-swift v2.4.0 does not support Ubuntu 26.04 yet.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Verify AUTOMATION_TOKEN is configured
+        env:
+          AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+        run: |
+          if [ -z "${AUTOMATION_TOKEN:-}" ]; then
+            echo "::error::AUTOMATION_TOKEN secret is not set. Configure a fine-grained PAT (contents: write on this repo) so regenerated commits re-trigger api-ci, or run ./scripts/api/codegen.sh swift && ./scripts/api/codegen.sh ts locally."
+            exit 1
+          fi
+
+      - name: Checkout PR head commit (no persisted PAT while running codegen)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Guard against commit loops
+        id: loop_guard
+        run: |
+          set -euo pipefail
+          bot_email="41898282+github-actions[bot]@users.noreply.github.com"
+          author_email=$(git log -1 --format='%ae')
+          subject=$(git log -1 --format='%s')
+          if [ "$author_email" = "$bot_email" ] || [[ "$subject" == "chore(api): regenerate clients"* ]]; then
+            echo "Last commit is from contract-sync automation; skipping to prevent loops."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup mise tools
+        if: steps.loop_guard.outputs.skip != 'true'
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          install: true
+          cache: true
+          install_args: "node"
+
+      - name: Verify preinstalled Swift toolchain
+        id: swift
+        # ubuntu-24.04 ships Swift 6.x at /usr/local/bin/swift (avoids setup-swift v2.4.0 cap / v3 beta GPG error).
+        if: steps.loop_guard.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          ver=$(swift --version 2>&1 | grep -oE 'Swift version [0-9]+(\.[0-9]+)*' | head -n1 | awk '{print $3}')
+          echo "Detected Swift version: ${ver:-none}"
+          case "$ver" in
+            6.*) echo "version=${ver}" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Expected preinstalled Swift 6.x, got '${ver:-none}'"; exit 1 ;;
+          esac
+
+      - name: Cache swift-codegen build artifacts
+        if: steps.loop_guard.outputs.skip != 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: 04 API/tools/swift-codegen/.build
+          key: ${{ runner.os }}-swift-${{ steps.swift.outputs.version }}-codegen-${{ hashFiles('04 API/tools/swift-codegen/Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-swift-${{ steps.swift.outputs.version }}-codegen-
+
+      - name: Regenerate Swift client and TypeScript contract types
+        if: steps.loop_guard.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          ./scripts/api/codegen.sh swift
+          ./scripts/api/codegen.sh ts
+
+      - name: Commit and push regenerated outputs
+        if: steps.loop_guard.outputs.skip != 'true'
+        env:
+          AUTOMATION_TOKEN: ${{ secrets.AUTOMATION_TOKEN }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git add \
+            "03 iOS/Packages/KidsGamesAPIClient/Sources/KidsGamesAPIClient/Generated" \
+            "04 API/supabase/functions/_shared/contract.gen.ts"
+          if git diff --cached --quiet; then
+            echo "Generated clients are already up to date."
+            exit 0
+          fi
+          auth_header=$(printf 'x-access-token:%s' "$AUTOMATION_TOKEN" | base64 | tr -d '\n')
+          echo "::add-mask::${auth_header}"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth_header}" \
+            fetch --no-tags --depth=1 origin "$HEAD_REF"
+          remote_sha=$(git rev-parse FETCH_HEAD)
+          if [ "$remote_sha" != "$HEAD_SHA" ]; then
+            echo "::notice::PR branch ${HEAD_REF} moved from ${HEAD_SHA} to ${remote_sha}; skipping push so the newer run handles it."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(api): regenerate clients"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${auth_header}" \
+            push origin "HEAD:refs/heads/${HEAD_REF}"

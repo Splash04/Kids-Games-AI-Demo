@@ -1,0 +1,6 @@
+# Configuration for swift-openapi-generator (run via scripts/api/codegen.sh swift).
+# Generated code is committed and must match a fresh run (see .okf/api/automation.md).
+generate:
+  - types
+  - client
+accessModifier: public

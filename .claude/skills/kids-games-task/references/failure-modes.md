@@ -1,0 +1,22 @@
+# Failure modes
+
+Traps in running this flow, each found the hard way. Add a row when a gate correction or a failed run
+teaches one (findings step, routing table in [findings.md](findings.md)).
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| every run stopped at step 0 with `on protected branch 'main'` | `guard.sh start` applied the trunk block, though start runs before the branch exists (fixed 2026-10-11) | start is exempt; later phases still block on `main` |
+| gates ran on defaults; publish never checked credentials | `guard.sh` looked for `project.conf` beside itself (fixed 2026-10-11) | it reads `scripts/agent/project.conf` |
+| a verify receipt existed over checks that never ran | `lib/evidence.sh` was missing, so recording was a no-op and receipts were typed (fixed 2026-10-11) | receipts are issued only over evidence |
+| recording a finding made publish block on a stale receipt | the findings ledger lived in `scripts/agent/`, a code path (fixed 2026-10-11) | it lives in `.claude/harness/` |
+| `./scripts/state.sh: No such file` | the skill named `./scripts/…` relative to itself; from the repo root that is the top-level `scripts/` | always `.claude/skills/kids-games-task/scripts/…` |
+| review reported clean over nothing | workspace scope after the commit → 0 files | the literal `REVIEW_CMD:` (a `--from/--to` range) |
+| `REVIEW: clean` though the engine never answered | a model composed the review block | paste `review_report.sh`'s stdout only |
+| the reply listed a finding the engine never gave, or lost one | same — composing instead of pasting | same |
+| a finding vanished between rounds | the fix loop answered what it fixed, not what it skipped | `review_triage.py check` before the review receipt |
+| commit step: `fatal: pathspec '.okf/tickets/open/KG-…' did not match any files` | `set-state` moves the ticket with `git mv`, which already staged the old path's removal; `state.sh changed` still lists that path, and `git add` of a path that is neither on disk nor in the index aborts | stage the list line by line — `state.sh changed \| while IFS= read -r p; do [ -e "$p" ] && git add -- "$p"; done` — the removal is staged already. Never `for p in $(state.sh changed)`: it splits `03 iOS/…` at the space and silently stages no app file |
+| a commit or a ledger row happened after `VERDICT: BLOCK` (KG-035, KG-045, KG-080) | the guard was chained with `;`, or piped (`guard.sh … \| tail -1 && …`): a pipe returns the last command's status, so `&&` saw `tail`'s 0, not the guard's 1 | run each `guard.sh` as its own command, unpiped, and read its verdict before the next step; chain only on its own exit code. Since KG-087 `commit_precheck.sh` also refuses staged app or test code on a task branch unless `VERIFY_OK` is valid, so an unverified code commit is blocked even when the chain hides the guard |
+| `receipt verify` says `test (absent)`, and `build`/`smoke` are owed, right after `VERDICT: TESTS OK` in a new worktree (KG-076, KG-087) | a cold SwiftPM resolve rewrote the committed `Package.resolved` mid-run, so the change-set key moved and no evidence was recorded | copy the main checkout's `DerivedData/KidsGamesApp-*/SourcePackages` into this worktree's, then rerun the checks. `git restore` `Package.resolved` only when the task changes no dependency and `git diff` on it shows only the resolver's swap (`swift-issue-reporting` → `xctest-dynamic-overlay`); a dependency change of the task's own is kept |
+| a delegated step "succeeded" but never ran | the subagent type had no `Skill` tool | [delegation.md](delegation.md) host table |
+| publish blocked on `EVALS OWED (8 skill(s), 40+ case(s))` after a one-line config edit (KG-045, KG-081) | every eval sandbox copies `scripts/agent/project.conf` (`skill_eval.py` `ALWAYS_INCLUDE`), so any edit to it re-owes all 8 skills: about $17 on claude-sonnet | before editing `project.conf`, tell the user that cost and offer the alternatives (a default in the script that reads it, or `evals_deferred_to: KG-NNN`); never discover it at publish |
+| `receipt verify` refuses or `state.sh` exits 3 (`not a git repository`) in Antigravity sandbox (KG-154) | `~/.gitconfig` includes a file outside the sandbox allowlist (`Operation not permitted`), so sandboxed `git` fails and `run_check.sh` skips writing manifest-keyed evidence | retry `run_check.sh` and `state.sh` with `BypassSandbox: true` after a sandboxed failure so evidence is recorded |

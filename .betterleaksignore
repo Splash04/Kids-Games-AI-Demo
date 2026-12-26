@@ -1,0 +1,10 @@
+# Reviewed betterleaks findings that are not secrets — one fingerprint per line, each with its reason.
+# <file>:<rule>:<line> covers every scan (staged and history); prefix <commit>: to pin a single commit.
+
+# load_task_test.sh: a deliberately fake password inside a stubbed web page, proving load_task.py
+# redacts what it fetches.
+dd140af8ff4074d0644fc3d14b28709012e1a085:scripts/agent/tests/load_task_test.sh:generic-password:26
+
+# commit-change eval: a random, never-issued Anthropic-shaped key the case stages to prove the commit
+# is refused. Its hyphens are - escapes, so only betterleaks (which decodes them) sees a key here.
+.claude/evals/cases/commit-change/staged-key-blocks-commit.json:anthropic-api-key:14

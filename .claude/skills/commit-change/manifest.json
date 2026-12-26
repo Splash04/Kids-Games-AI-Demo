@@ -1,0 +1,5 @@
+{
+  "sandbox": {
+    "include_scripts": ["scripts/agent/commit_precheck.sh", "scripts/agent/secret_scan.sh"]
+  }
+}

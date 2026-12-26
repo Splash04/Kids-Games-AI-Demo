@@ -1,0 +1,9 @@
+{
+  "name": "kids-games-api-tools",
+  "private": true,
+  "description": "Pinned API contract and codegen CLI versions for Dependabot tracking (KG-141).",
+  "devDependencies": {
+    "@redocly/cli": "2.97.0",
+    "openapi-typescript": "7.13.0"
+  }
+}

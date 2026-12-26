@@ -1,0 +1,188 @@
+name: API CI
+
+on:
+  pull_request:
+    paths:
+      - "04 API/**"
+      - "scripts/api/**"
+      - "03 iOS/Packages/KidsGamesAPIClient/**"
+      - "mise.toml"
+      - ".github/workflows/api-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "04 API/**"
+      - "scripts/api/**"
+      - "03 iOS/Packages/KidsGamesAPIClient/**"
+      - "mise.toml"
+      - ".github/workflows/api-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  breaking-changes:
+    name: Contract breaking check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup mise tools
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          install: true
+          cache: true
+          install_args: "github:oasdiff/oasdiff jq"
+
+      - name: Compare OpenAPI contract against base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          spec_path="04 API/contract/openapi.yaml"
+          base_spec="$RUNNER_TEMP/openapi-base.yaml"
+          if ! git rev-parse --verify "origin/${BASE_REF}" >/dev/null 2>&1; then
+            git fetch --no-tags origin "${BASE_REF}"
+          fi
+          if ! git cat-file -e "origin/${BASE_REF}:${spec_path}" 2>/dev/null; then
+            echo "No ${spec_path} on origin/${BASE_REF}; skipping breaking check."
+            exit 0
+          fi
+          git show "origin/${BASE_REF}:${spec_path}" > "$base_spec"
+
+          extract_major() {
+            python3 - "$1" <<'PY'
+          import re, sys
+          text = open(sys.argv[1], encoding="utf-8").read()
+          m = re.search(r"^info:\s*\n((?:[ \t]+.*\n|\s*\n)*)", text, re.MULTILINE)
+          if not m:
+              raise SystemExit("missing info block")
+          block_lines = [ln for ln in m.group(1).splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+          if not block_lines:
+              raise SystemExit("empty info block")
+          indent = len(block_lines[0]) - len(block_lines[0].lstrip(" \t"))
+          vm = re.search(rf"^[ \t]{{{indent}}}version:\s*['\"]?([0-9]+)\.[0-9]+\.[0-9]+", m.group(1), re.MULTILINE)
+          if not vm:
+              raise SystemExit("missing semver info.version")
+          print(vm.group(1))
+          PY
+          }
+
+          base_major=$(extract_major "$base_spec")
+          head_major=$(extract_major "$spec_path")
+          echo "Contract major version: base=${base_major}, head=${head_major}"
+
+          oas_out="$RUNNER_TEMP/oasdiff.log"
+          set +e
+          oasdiff breaking --fail-on ERR "$base_spec" "$spec_path" >"$oas_out" 2>&1
+          oas_rc=$?
+          set -e
+          cat "$oas_out"
+          if [ "$oas_rc" -eq 0 ]; then
+            echo "No breaking changes detected."
+            exit 0
+          fi
+          if [ "$oas_rc" -ne 1 ]; then
+            echo "::error::oasdiff failed with tool error (exit ${oas_rc})."
+            exit "$oas_rc"
+          fi
+
+          if [ "$head_major" -gt "$base_major" ]; then
+            echo "Breaking changes allowed because info.version major bumped (${base_major} -> ${head_major})."
+            exit 0
+          fi
+
+          echo "::error::Breaking OpenAPI change detected without bumping info.version major version (base=${base_major}, head=${head_major})."
+          exit 1
+
+  api-test:
+    name: API lint, codegen, deno, pgTAP & integration
+    # Pin ubuntu-24.04 because swift-actions/setup-swift v2.4.0 does not support Ubuntu 26.04 yet.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise tools
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
+        with:
+          install: true
+          cache: true
+          install_args: "node deno jq supabase npm:@redocly/cli"
+
+      - name: Verify preinstalled Swift toolchain
+        id: swift
+        # ubuntu-24.04 ships Swift 6.x at /usr/local/bin/swift (avoids setup-swift v2.4.0 cap / v3 beta GPG error).
+        run: |
+          set -euo pipefail
+          ver=$(swift --version 2>&1 | grep -oE 'Swift version [0-9]+(\.[0-9]+)*' | head -n1 | awk '{print $3}')
+          echo "Detected Swift version: ${ver:-none}"
+          case "$ver" in
+            6.*) echo "version=${ver}" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::Expected preinstalled Swift 6.x, got '${ver:-none}'"; exit 1 ;;
+          esac
+
+      - name: Cache swift-codegen build artifacts
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: 04 API/tools/swift-codegen/.build
+          key: ${{ runner.os }}-swift-${{ steps.swift.outputs.version }}-codegen-${{ hashFiles('04 API/tools/swift-codegen/Package.resolved') }}
+          restore-keys: |
+            ${{ runner.os }}-swift-${{ steps.swift.outputs.version }}-codegen-
+
+      - name: Prepare ephemeral local edge-function env
+        run: |
+          set -euo pipefail
+          env_file="04 API/supabase/functions/.env"
+          signing_key=$(openssl rand -hex 32)
+          echo "::add-mask::${signing_key}"
+          umask 077
+          cat > "$env_file" <<EOF
+          APP_ENV=local
+          ENTITLEMENT_VERIFIER=mock
+          ENTITLEMENT_SIGNING_KEY=${signing_key}
+          EOF
+
+      - name: Start local Supabase stack
+        run: |
+          set -euo pipefail
+          cd "04 API"
+          supabase start -x realtime,studio,mail,analytics,pooler
+
+      - name: Upload local content-pack seed assets
+        run: ./scripts/api/seed_assets.sh --upload-only
+
+      - name: Run API verification suite
+        run: ./scripts/api/test.sh
+
+      - name: Upload API logs on failure
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: api-ci-logs
+          path: |
+            .tmp/agent/api-test*.log
+            .tmp/agent/api-codegen*.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Clean up local stack and ephemeral env
+        if: always()
+        run: |
+          rm -f "04 API/supabase/functions/.env"
+          cd "04 API" && supabase stop --no-backup || true

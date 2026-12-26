@@ -1,0 +1,17 @@
+# DEMO: simplified. The production version also enforces additional safety, concurrency, and design-system rules.
+# conventions.rules — deterministic project checks run by convention_check.sh.
+#
+# id|level|glob|regex|message
+
+# App Store Kids category: external links and purchases must sit behind the parental gate.
+kids_no_tracking_framework|error|*.swift|^[[:space:]]*import[[:space:]]+(AdSupport|AppTrackingTransparency)([[:space:]]|$)|Kids category: no advertising or tracking framework
+kids_no_cleartext_http|error|*.swift|"http://|Kids category: no cleartext HTTP — use https
+kids_link_behind_gate|error|*.swift|(UIApplication\.shared\.open\(|openURL|[^A-Za-z]Link\()|Kids category: a link out of the app must sit behind the parental gate (PINGateView) — mark reviewed calls with conv:allow kids_link_behind_gate <reason>
+kids_purchase_behind_gate|error|*.swift|(\.purchase\(|SubscriptionStoreView\(|StoreView\()|Kids category: a purchase must sit behind the parental gate (PINGateView) — mark reviewed calls with conv:allow kids_purchase_behind_gate <reason>
+
+# Swift 6 concurrency boundary.
+concurrency_unchecked_sendable|error|03 iOS/KidsGamesApp/*.swift|@unchecked[[:space:]]+Sendable|Concurrency: @unchecked Sendable needs a // SAFETY: comment and conv:allow concurrency_unchecked_sendable <invariant>
+
+# API security and SQL guardrails.
+api_no_service_role_ios|error|03 iOS/*.swift|(service_role|SERVICE_ROLE|SUPABASE_SERVICE_ROLE|serviceRole|ServiceRole)|API security: never reference a Supabase service-role key or role in the iOS app
+api_sql_security_definer|error|04*API/supabase/migrations/*.sql|SECURITY[[:space:]]+DEFINER|API SQL: SECURITY DEFINER functions must pin SET search_path = '' — mark reviewed lines with conv:allow api_sql_security_definer <where set>

@@ -1,0 +1,88 @@
+included:
+  - 03 iOS/KidsGamesApp
+  - 03 iOS/KidsGamesAppTests
+
+excluded:
+  - 03 iOS/KidsGamesApp.xcodeproj
+  - .build
+  - build
+
+opt_in_rules:
+  - empty_count
+  - closure_spacing
+  - contains_over_first_not_nil
+  - fatal_error_message
+  - first_where
+  - force_unwrapping
+  - overridden_super_call
+  - redundant_nil_coalescing
+  - sorted_imports
+  - unneeded_parentheses_in_closure_argument
+
+disabled_rules:
+  - todo
+  - line_length
+
+identifier_name:
+  min_length:
+    warning: 2
+  excluded:
+    - id
+    - x
+    - y
+    - i  # loop indices (Fisher-Yates), by convention
+    - j
+
+# Size and complexity gates, written out instead of inherited so the numbers are reviewable.
+# lint_check.sh fails on a warning, so each `warning` is the effective gate and `error` the hard
+# ceiling. Measured 2026-10-13: complexity max 9 (median 3); longest file 382 lines; longest type
+# 244; longest function 49 — the limits leave room, they do not legalise what is there.
+cyclomatic_complexity:
+  warning: 10
+  error: 15
+  ignores_case_statements: false   # game state machines switch a lot; each case is still a path to test
+file_length:
+  warning: 400
+  error: 500
+  ignore_comment_only_lines: true
+type_body_length:
+  warning: 250
+  error: 350
+function_body_length:
+  warning: 50
+  error: 100
+
+# Dead code: read only by `swiftlint analyze` (quality_gates.py deadcode), never by `swiftlint lint`.
+# A report, not a gate — measured 2026-10-13 at ~20 min on a clean-build compiler log, with ~40% false
+# positives (a @State var read through its $binding, code used only by tests).
+analyzer_rules:
+  - unused_declaration
+  - unused_import
+
+# Swift 6 concurrency boundary rules (KG-123, .okf/engineering/swift-concurrency.md).
+custom_rules:
+  concurrency_unchecked_sendable_needs_safety:
+    name: "@unchecked Sendable needs // SAFETY:"
+    regex: '(?m)\A[^\n]*@unchecked[[:space:]]+Sendable|^(?![ \t]*//[^\n]*SAFETY:)[^\n]*\n[ \t]*[^\n]*@unchecked[[:space:]]+Sendable'
+    message: "Add a `// SAFETY: <lock or invariant>` comment on the line above `@unchecked Sendable` (and `// conv:allow concurrency_unchecked_sendable <invariant>` on the line itself)."
+    severity: error
+  concurrency_nonisolated_unsafe_needs_safety:
+    name: "nonisolated(unsafe) needs // SAFETY:"
+    regex: '(?m)\A[^\n]*nonisolated\(unsafe\)|^(?![ \t]*//[^\n]*SAFETY:)[^\n]*\n[ \t]*[^\n]*nonisolated\(unsafe\)'
+    message: "Add a `// SAFETY: <lock or invariant>` comment on the line above `nonisolated(unsafe)` (and `// conv:allow concurrency_nonisolated_unsafe <invariant>` on the line itself)."
+    severity: error
+  concurrency_main_async_in_mainactor:
+    name: "No DispatchQueue.main.async in @MainActor code"
+    regex: '\bDispatchQueue\.main\.async\b'
+    message: "Prefer `@MainActor` / async-await over `DispatchQueue.main.async`."
+    severity: warning
+  concurrency_detached_task_needs_reason:
+    name: "Task.detached needs a reason comment"
+    regex: '(?m)\A[^\n]*\bTask\.detached\b(?![^\n]*//)|^(?![ \t]*//[^\n]+)[^\n]*\n[ \t]*[^\n]*\bTask\.detached\b(?![^\n]*//)'
+    message: "Prefer structured concurrency over `Task.detached`, or add a `//` comment explaining why structured concurrency does not fit."
+    severity: error
+  concurrency_sink_after_receive_on:
+    name: "Use sinkConcurrent after receive(on:)"
+    regex: '\.receive\(on:[^\n]+\)\s*\.sink\b'
+    message: "Use `sinkConcurrent(receiveValue:)` instead of `.sink` after `.receive(on:)` to avoid MainActor runtime executor crashes."
+    severity: error

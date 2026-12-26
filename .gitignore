@@ -1,0 +1,32 @@
+# Xcode per-user state: window layout, breakpoints, open tabs, the selected scheme. Different on
+# every machine and every session, so a tracked copy changes in every commit.
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Build output. Xcode keeps DerivedData outside the repository by default; these catch a
+# project-local setting and command-line builds with -derivedDataPath.
+DerivedData/
+build/
+*.xcresult
+
+# Swift Package Manager build state. NOT Package.resolved — that pins dependency versions
+# (project.xcworkspace/xcshareddata/swiftpm/Package.resolved) and stays tracked.
+.build/
+.swiftpm/
+
+# macOS
+.DS_Store
+
+__pycache__/
+mise.local.toml
+
+# Local per-Mac snapshot reference cache (KG-137)
+/05 Snapshots/
+
+# API local config and secrets (KG-109)
+04 API/.env
+04 API/supabase/.branches
+04 API/supabase/.temp
+03 iOS/Config/API.local.xcconfig

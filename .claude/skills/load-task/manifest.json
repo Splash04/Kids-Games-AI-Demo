@@ -1,0 +1,6 @@
+{
+  "sandbox": {
+    "include_scripts": ["scripts/agent/load_task.py", "scripts/agent/sanitize_log.sh"],
+    "include_files": [".okf/tickets/_ticket-template.md"]
+  }
+}
