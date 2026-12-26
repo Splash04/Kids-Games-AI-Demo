@@ -1,9 +1,7 @@
+// DEMO: simplified. Uses synthetic wide ground dimensions instead of excluded game layout constants.
 //
 //  TextureScaleTests.swift
 //  KidsGamesAppTests
-//
-//  The texture render scale (KG-090): 3× wherever it fits, and never an image side above 8192 px on
-//  the size matrix, including the Runner ground at twice the scene width.
 //
 
 import CoreGraphics
@@ -11,7 +9,6 @@ import CoreGraphics
 import Testing
 
 struct TextureScaleTests {
-    /// The orientation size matrix (.okf/design/screen-orientation.md), both orientations.
     nonisolated static let matrix: [CGSize] = [
         CGSize(width: 390, height: 844), CGSize(width: 375, height: 667),
         CGSize(width: 820, height: 1180), CGSize(width: 1032, height: 1376)
@@ -24,8 +21,8 @@ struct TextureScaleTests {
         }
     }
 
-    @Test func lowersTheScaleForTheIPadProGround() {
-        let ground = CGSize(width: 2752, height: RunnerLayout.groundHeight)
+    @Test func lowersTheScaleForWideTextures() {
+        let ground = CGSize(width: 2752, height: 120)
         let pixels = ground.width * TextureScale.scale(for: ground)
         #expect(pixels <= TextureScale.maxPixels)
         #expect(pixels > 8150)
@@ -33,7 +30,7 @@ struct TextureScaleTests {
 
     @Test(arguments: matrix)
     func pixelBoundHoldsOnTheSizeMatrix(_ window: CGSize) {
-        for size in [window, RunnerLayout.groundSize(for: window)] {
+        for size in [window, CGSize(width: window.width * 2, height: 120)] {
             let scale = TextureScale.scale(for: size)
             #expect(max(size.width, size.height) * scale <= TextureScale.maxPixels, "\(size)")
         }

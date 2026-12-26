@@ -97,6 +97,11 @@ The table below is auto-generated from `# DEMO:` banners during export.
 | `03 iOS/KidsGamesApp/Modules/Common/Art/GameIcon.swift` | The production version also renders custom vector icons for removed games. |
 | `03 iOS/KidsGamesApp/Modules/Common/Style/KGWorld.swift` | The production version also defines colour worlds for all games. |
 | `03 iOS/KidsGamesApp/Modules/GameContainer/Views/GameHostView.swift` | The production version also hosts the other game modules. |
+| `03 iOS/KidsGamesAppTests/RemoteConfigServiceTests.swift` | Uses only the demo game catalog (Puzzle) in assertions. |
+| `03 iOS/KidsGamesAppTests/SubscriptionPromptSnapshotTests.swift` | Uses the demo game catalog (Puzzle) for the paywall snapshot fixture. |
+| `03 iOS/KidsGamesAppTests/SubscriptionServiceTests.swift` | Checks subscription state directly because only the free Puzzle game ships in the demo catalog. |
+| `03 iOS/KidsGamesAppTests/TextureScaleTests.swift` | Uses synthetic wide ground dimensions instead of excluded game layout constants. |
+| `03 iOS/KidsGamesAppTests/TimeLimitServiceTests.swift` | Uses only the demo game catalog (Puzzle) for time-limit enforcement tests. |
 | `03 iOS/KidsGamesAppUITests/GameSmokeTests.swift` | The production version also smoke-tests the companion yard and additional games. |
 | `AGENTS.md` | The production version also documents shadow runs, eval lanes, review routing, and full quality gates. |
 | `scripts/agent/antigravity_guard.py` | The production version also enforces symlink realpath walking, wrapper checks, and full PR-gate delegation. |

@@ -1,10 +1,7 @@
+// DEMO: simplified. Uses only the demo game catalog (Puzzle) in assertions.
 //
 //  RemoteConfigServiceTests.swift
 //  KidsGamesAppTests
-//
-//  Covers RemoteConfigStore caching/TTL/expiry, corrupt cache recovery,
-//  disabled-game menu filtering, SemVer comparison, and sinkConcurrent on a
-//  background publisher (KG-120).
 //
 
 import Combine
@@ -93,7 +90,6 @@ struct RemoteConfigTests {
 
         #expect(snapshot.needsUpdateNotice)
         #expect(!snapshot.isGameEnabled(.puzzle))
-        #expect(snapshot.isGameEnabled(.runner))
         let visible = snapshot.visibleGames(from: GameCatalog.all)
         #expect(!visible.contains { $0.id == .puzzle })
         #expect(visible.count == GameCatalog.all.count - 1)
@@ -117,19 +113,16 @@ struct RemoteConfigTests {
         #expect(counter.value == 1)
         #expect(!first.isGameEnabled(GameID.puzzle.rawValue))
 
-        // Inside TTL: should skip network.
         clock.advance(by: 1800)
         _ = await store.refresh()
         #expect(counter.value == 1)
 
-        // Past TTL while offline: should fetch once and keep cached value.
         clock.advance(by: 3600)
         counter.set(.unavailable(.offline))
         let offline = await store.refresh()
         #expect(counter.value == 2)
         #expect(!offline.isGameEnabled(GameID.puzzle.rawValue))
 
-        // Past 30-day offline max age: falls back to bundled defaults.
         clock.advance(by: RemoteConfigStore.maxOfflineAgeSeconds + 60)
         let expired = await store.refresh()
         #expect(expired == DefaultRemoteConfig.bundled)

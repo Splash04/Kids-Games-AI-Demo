@@ -1,11 +1,7 @@
+// DEMO: simplified. Checks subscription state directly because only the free Puzzle game ships in the demo catalog.
 //
 //  SubscriptionServiceTests.swift
 //  KidsGamesAppTests
-//
-//  The subscription service over a scripted App Store (KG-012): a verified purchase unlocks and is
-//  cached, every other outcome leaves the games locked, restore syncs then re-checks, an update that
-//  revokes ends access, unverified answers fall back to the cache only to its end, new users start
-//  on the free tier, and the DEBUG simulation (KG-096) still comes first.
 //
 
 import Foundation
@@ -17,7 +13,6 @@ import Testing
 struct SubscriptionServiceTests {
     private struct StoreDown: Error {}
 
-    // Retained for the tests' lifetime: a deallocated container resets its contexts.
     private let container: ModelContainer
     private let userService: DefaultUserService
     private let store = FakeStoreClient()
@@ -37,8 +32,6 @@ struct SubscriptionServiceTests {
         try ModelContext(container).fetch(FetchDescriptor<SubscriptionInfo>())
     }
 
-    /// Lets the update listener's task run. Snapshot suites can hold the main actor for seconds while
-    /// suites run in parallel, so the deadline is generous; the loop ends as soon as the condition holds.
     private func waitUntil(_ condition: () -> Bool) async throws {
         let clock = ContinuousClock()
         let deadline = clock.now + .seconds(15)
@@ -51,7 +44,7 @@ struct SubscriptionServiceTests {
         let user = try #require(userService.currentUser)
         #expect(user.subscriptionStatus == .free)
         #expect(user.trialEndDate == nil, "the app grants no trial of its own")
-        #expect(!service.canAccessGame(.runner))
+        #expect(!service.isSubscriptionActive)
         #expect(service.canAccessGame(.puzzle))
     }
 
@@ -59,7 +52,7 @@ struct SubscriptionServiceTests {
         store.nextPurchase = .purchased(FakeStoreClient.monthly(trial: true))
         let outcome = await service.purchase(StoreConfiguration.monthlyProductID) // conv:allow kids_purchase_behind_gate test
         #expect(outcome == .purchased(FakeStoreClient.monthly(trial: true)))
-        #expect(service.canAccessGame(.runner))
+        #expect(service.isSubscriptionActive)
         #expect(userService.currentUser?.subscriptionStatus == .active)
         let row = try #require(try cachedRows().first)
         #expect(row.productID == StoreConfiguration.monthlyProductID && row.isTrialPeriod)
@@ -70,7 +63,7 @@ struct SubscriptionServiceTests {
     func everyOtherOutcomeLeavesTheGamesLocked(outcome: PurchaseOutcome) async throws {
         store.nextPurchase = outcome
         #expect(await service.purchase(StoreConfiguration.yearlyProductID) == outcome) // conv:allow kids_purchase_behind_gate test
-        #expect(!service.canAccessGame(.runner))
+        #expect(!service.isSubscriptionActive)
         #expect(try cachedRows().isEmpty)
         #expect(!outcome.changesAccess)
         #expect(PurchaseOutcome.purchased(FakeStoreClient.monthly()).changesAccess)
@@ -150,9 +143,9 @@ struct SubscriptionServiceTests {
         store.entitlements = [FakeStoreClient.monthly()]
         await service.refresh()
         service.simulation = .free
-        #expect(!service.canAccessGame(.runner))
+        #expect(!service.isSubscriptionActive)
         service.simulation = .real
-        #expect(service.canAccessGame(.runner))
+        #expect(service.isSubscriptionActive)
     }
 
     @Test func theLegalLinksAreConfigured() throws {
