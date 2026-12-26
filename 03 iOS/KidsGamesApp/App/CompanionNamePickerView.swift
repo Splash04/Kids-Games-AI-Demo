@@ -1,10 +1,9 @@
+// DEMO: simplified. Uses a system symbol placeholder instead of the private character art renderer.
 //
 //  CompanionNamePickerView.swift
 //  KidsGamesApp
 //
-//  The first-launch step where the parent names the companion dog (KG-089): the dog, thirteen film and
-//  cartoon names as big buttons, each spoken on touch, and «Своё имя» for a typed one. «Готово»
-//  appears once the choice is valid. Shown once, before the home screen — see LaunchGate.
+//  First-launch step where the parent names the companion dog.
 //
 
 import SwiftUI
@@ -61,7 +60,11 @@ struct CompanionNamePickerView: View {
 
     private func header(dogHeight: CGFloat) -> some View {
         VStack(spacing: 8) {
-            PosedCharacterView(character: .dog)
+            Image(systemName: "pawprint.fill")
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Color.kgText.opacity(0.8))
+                .padding(16)
                 .frame(height: dogHeight)
                 .accessibilityHidden(true)
             Text("name.title")
@@ -72,8 +75,7 @@ struct CompanionNamePickerView: View {
         }
     }
 
-    /// The names scroll; the custom field and «Готово» stay pinned below so Done is always reachable.
-    /// «Готово» appears only once the choice is valid: a dimmed disabled button fails the contrast audit.
+    /// The names scroll; the custom field and Done stay pinned below so Done is always reachable.
     private func chooser(layout: KGLayout) -> some View {
         VStack(spacing: layout.spacing) {
             ScrollView {
@@ -149,7 +151,6 @@ struct CompanionNamePickerView: View {
         .accessibilityIdentifier("name.done")
     }
 
-    /// The valid name the parent has picked or typed, if any.
     private var chosenName: String? {
         switch selection {
         case .famous(let index): CompanionName.famous[index]
