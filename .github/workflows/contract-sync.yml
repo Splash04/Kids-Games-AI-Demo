@@ -59,7 +59,7 @@ jobs:
             ${{ runner.os }}-swift-${{ steps.swift.outputs.version }}-codegen-
 
       - name: Check Swift and TypeScript client drift
-        run: ./scripts/api/codegen.sh --check
+        run: ./scripts/api/codegen.sh swift --check && ./scripts/api/codegen.sh ts --check
 
   sync:
     name: Regenerate Swift & TS clients
