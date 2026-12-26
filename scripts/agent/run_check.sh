@@ -19,6 +19,7 @@ case "$kind" in
   lint)        cmd="${LINT_CMD:-}" ;;
   api)         cmd="${API_CMD:-}" ;;
   conventions) cmd="./scripts/agent/convention_check.sh" ;;
+  concurrency) cmd="./scripts/agent/concurrency_check.sh" ;;
   *)           echo "VERDICT: SETUP ERROR — unknown check '$kind'"; exit 2 ;;
 esac
 
