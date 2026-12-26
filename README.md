@@ -5,6 +5,10 @@
 [![Contract Sync](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/contract-sync.yml/badge.svg)](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/contract-sync.yml)
 [![Leaks Audit](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/leaks-audit.yml/badge.svg)](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/leaks-audit.yml)
 
+<p align="center">
+  <img src="docs/assets/kids-games-demo.gif" alt="Kids-Games-AI-Demo walkthrough" width="320" />
+</p>
+
 By **Ihar Kharytaniuk** ([@Splash04](https://github.com/Splash04) · [LinkedIn](https://www.linkedin.com/in/ihar-kharytaniuk-60357261/))
 
 A curated, single-game (**Puzzle**) public showcase of an accessible, sensory-safe, offline-first
@@ -90,12 +94,22 @@ The table below is auto-generated from `# DEMO:` banners during export.
 | `.claude/evals/cases/demo-verify-change.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
 | `.claude/hooks/deny_private_files.py` | The production version also covers extended mobile/cloud secret patterns, shell-profile sourcing checks, and AST-like command parsing. |
 | `.github/workflows/leaks-audit.yml` | The production version also runs offline parity test suites for the built-in secret regex engine. |
+| `03 iOS/KidsGamesApp/App/CompanionNamePickerView.swift` | Uses a system symbol placeholder instead of the private character art renderer. |
 | `03 iOS/KidsGamesApp/App/HomeScreen.swift` | The production version also routes to the companion yard home screen. |
 | `03 iOS/KidsGamesApp/App/MainApp.swift` | The production version also launches the interactive yard and speech companion. |
 | `03 iOS/KidsGamesApp/Models/GameInfo.swift` | The production version also registers additional game modules and custom vector icons. |
 | `03 iOS/KidsGamesApp/Modules/Common/Art/GameIcon.swift` | The production version also renders custom vector icons for removed games. |
 | `03 iOS/KidsGamesApp/Modules/Common/Style/KGWorld.swift` | The production version also defines colour worlds for all games. |
 | `03 iOS/KidsGamesApp/Modules/GameContainer/Views/GameHostView.swift` | The production version also hosts the other game modules. |
+| `03 iOS/KidsGamesAppTests/HomeSettingsServiceTests.swift` | Omits the rollback-switch check for the excluded yard home screen. |
+| `03 iOS/KidsGamesAppTests/KGStyleSnapshotTests.swift` | Uses the demo game catalog (Puzzle) for the locked card snapshot state. |
+| `03 iOS/KidsGamesAppTests/KGStyleTests.swift` | Omits mirror assertions for excluded feature-module touch constants. |
+| `03 iOS/KidsGamesAppTests/PaymentSimulationTests.swift` | Checks subscription state directly because only the free Puzzle game ships in the demo catalog. |
+| `03 iOS/KidsGamesAppTests/RemoteConfigServiceTests.swift` | Uses only the demo game catalog (Puzzle) in assertions. |
+| `03 iOS/KidsGamesAppTests/SubscriptionPromptSnapshotTests.swift` | Uses the demo game catalog (Puzzle) for the paywall snapshot fixture. |
+| `03 iOS/KidsGamesAppTests/SubscriptionServiceTests.swift` | Checks subscription state directly because only the free Puzzle game ships in the demo catalog. |
+| `03 iOS/KidsGamesAppTests/TextureScaleTests.swift` | Uses synthetic wide ground dimensions instead of excluded game layout constants. |
+| `03 iOS/KidsGamesAppTests/TimeLimitServiceTests.swift` | Uses only the demo game catalog (Puzzle) for time-limit enforcement tests. |
 | `03 iOS/KidsGamesAppUITests/GameSmokeTests.swift` | The production version also smoke-tests the companion yard and additional games. |
 | `AGENTS.md` | The production version also documents shadow runs, eval lanes, review routing, and full quality gates. |
 | `scripts/agent/antigravity_guard.py` | The production version also enforces symlink realpath walking, wrapper checks, and full PR-gate delegation. |

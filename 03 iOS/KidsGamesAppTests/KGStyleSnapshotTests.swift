@@ -1,15 +1,8 @@
+// DEMO: simplified. Uses the demo game catalog (Puzzle) for the locked card snapshot state.
 //
 //  KGStyleSnapshotTests.swift
 //  KidsGamesAppTests
 // snapshot-covers: "03 iOS/KidsGamesApp/Modules/Common/Components/"
-//
-//  The play style as images (.okf/design/play-style.md): KGStyleGallery on the iPhone and iPad
-//  portrait and landscape sizes, and one sheet of component states (KGChunkySurface rest, pressed,
-//  pressed under Reduce Motion, disabled; KGGameCard as a button, drawn by KGGameCardBody, and a
-//  locked KGGameCardFace; KGStarMeter; a KGGlassGroup of KGStatPill and KGIconButton, drawn by
-//  KGGlassCircleBody; a .kgChunky button, drawn by KGChunkyButtonBody; KGCelebrationCard in a
-//  KGGlassPanel over a KGBackdrop inside a KGLayoutReader).
-//  Glass is pinned to its opaque rendering: blur composites differently from machine to machine.
 //
 
 #if canImport(SnapshotTesting) && canImport(Testing) && canImport(UIKit)
@@ -54,7 +47,7 @@ struct KGStyleSnapshotTests {
                             GameIconView(icon: .system("puzzlepiece.fill"), tint: GameID.puzzle.world.primary.deep, size: 56)
                         })
                         .frame(width: 200, height: 180)
-                        Self.card(.crystalPop, layout, isLocked: true)
+                        Self.card(.puzzle, layout, isLocked: true)
                         VStack(spacing: layout.spacing) {
                             KGStarMeter(earned: 2, total: 3, label: "puzzle.levelComplete")
                             KGGlassGroup {
@@ -106,13 +99,6 @@ struct KGStyleSnapshotTests {
         .frame(width: 200, height: 180)
     }
 
-    /// Compared byte by byte, with 2% of bytes allowed to differ, instead of perceptually. The
-    /// backdrop's gradients differ by one level in a few pixels from run to run, and the library's
-    /// perceptual comparison then reported 2 to 10% of the pixels as different between a render and
-    /// a reference that were equal at 16 bits per channel (measured 2026-11-15).
-    ///
-    /// Rendered at 1x: the byte comparison is a loop on the main actor, and at 2x these images held
-    /// it for about 7 s, long enough to time out MicrophoneServiceTests behind them (2026-11-16).
     private static func image<V: View>(width: CGFloat, height: CGFloat, _ traits: SnapshotTraits) -> Snapshotting<V, UIImage> {
         var traits = traits
         traits.displayScale = 1

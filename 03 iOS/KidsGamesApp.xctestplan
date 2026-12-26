@@ -1,0 +1,25 @@
+{
+  "configurations" : [
+    {
+      "id" : "8F2C6B10-4A3E-4D91-9C2B-1E7A5D3C0002",
+      "name" : "Default",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:KidsGamesApp.xcodeproj",
+        "identifier" : "4B4B000000000000000000D2",
+        "name" : "KidsGamesAppTests"
+      }
+    }
+  ],
+  "version" : 1
+}

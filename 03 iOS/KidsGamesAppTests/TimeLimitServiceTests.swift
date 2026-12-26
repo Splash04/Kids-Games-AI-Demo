@@ -1,10 +1,7 @@
+// DEMO: simplified. Uses only the demo game catalog (Puzzle) for time-limit enforcement tests.
 //
 //  TimeLimitServiceTests.swift
 //  KidsGamesAppTests
-//
-//  Feature 5 enforcement math over an in-memory SwiftData stack: limits,
-//  usage accumulation, remaining time, and the unlimited default.
-//  Uses Swift Testing; each test gets a fresh in-memory container.
 //
 
 import Foundation
@@ -13,17 +10,11 @@ import SwiftData
 import Testing
 
 struct TimeLimitServiceTests {
-
-    // Retained for the tests' lifetime — if the container deallocates, its
-    // contexts reset and any still-referenced model instances become unusable.
     private let container: ModelContainer
     private let userService: DefaultUserService
     private let timeLimits: DefaultTimeLimitService
 
     init() async throws {
-        // Unique name per test instance: same-named in-memory configurations
-        // share one backing store in-process, which makes parallel tests
-        // (and their single "first User" lookup) interfere with each other.
         container = try KidsGamesStore.makeContainer(inMemoryName: UUID().uuidString)
         let context = container.mainContext
         userService = DefaultUserService(modelContext: context)
@@ -52,20 +43,12 @@ struct TimeLimitServiceTests {
     }
 
     @Test func limitReachedClosesGame() {
-        timeLimits.setDailyLimit(.runner, minutes: 20)
-        timeLimits.recordGameTime(.runner, duration: 15 * 60)
-        timeLimits.recordGameTime(.runner, duration: 6 * 60)
+        timeLimits.setDailyLimit(.puzzle, minutes: 20)
+        timeLimits.recordGameTime(.puzzle, duration: 15 * 60)
+        timeLimits.recordGameTime(.puzzle, duration: 6 * 60)
 
-        #expect(timeLimits.remainingTime(for: .runner) == 0)
-        #expect(timeLimits.shouldCloseGame(.runner))
-    }
-
-    @Test func limitsArePerGame() {
-        timeLimits.setDailyLimit(.puzzle, minutes: 10)
-        timeLimits.recordGameTime(.puzzle, duration: 10 * 60)
-
+        #expect(timeLimits.remainingTime(for: .puzzle) == 0)
         #expect(timeLimits.shouldCloseGame(.puzzle))
-        #expect(!timeLimits.shouldCloseGame(.colorMatch))
     }
 
     @Test func clearingLimitRestoresUnlimited() {

@@ -1,10 +1,7 @@
+// DEMO: simplified. Omits mirror assertions for excluded feature-module touch constants.
 //
 //  KGStyleTests.swift
 //  KidsGamesAppTests
-//
-//  The play style's numbers (.okf/design/play-style.md): every hue stays calm and readable, the
-//  layout keeps child-sized targets on every size in the matrix, and the shared motion stays inside
-//  photosensitive safety.
 //
 
 import CoreGraphics
@@ -18,7 +15,6 @@ struct KGStyleTests {
         ("apricot", .apricot), ("pink", .pink), ("berry", .berry), ("fog", .fog)
     ]
 
-    /// The size matrix in screen-orientation.md, plus an iPad app in a one-third Split View.
     nonisolated private static let sizes: [CGSize] = [
         CGSize(width: 390, height: 844), CGSize(width: 844, height: 390),
         CGSize(width: 375, height: 667), CGSize(width: 667, height: 375),
@@ -54,7 +50,6 @@ struct KGStyleTests {
         }
     }
 
-    /// An out-of-gamut tone clips when a snapshot is saved, so the image no longer equals its recording.
     @Test func everyToneStaysInsideSRGB() {
         let extras = KGWorld.all.map(KGBackdrop.topColor(for:)) + Self.hues.map { KGGlassModifier<Capsule>.solidFill(tint: $0.hue.base) }
         for tone in Self.hues.flatMap(\.hue.tones) + extras {
@@ -73,7 +68,6 @@ struct KGStyleTests {
         #expect(Self.contrast(.kgText, .kgCloud) >= 7)
     }
 
-    /// The opaque glass fallback is white moved a little toward the tint, so text stays at 7:1.
     @Test func textReadsOnSolidGlassWhateverTheTint() {
         for (name, hue) in Self.hues {
             let fill = KGGlassModifier<Capsule>.solidFill(tint: hue.base)
@@ -120,12 +114,8 @@ struct KGStyleTests {
         #expect(!KGLayout.make(for: CGSize(width: 1180, height: 820)).isShort)
     }
 
-    /// The kit sits in the shared layer and cannot import feature modules, so it repeats two of
-    /// their values; these must not drift apart.
     @Test func kitValuesMatchTheFeatureModulesTheyMirror() {
         #expect(KGLayout.shortHeight == GameChromeLayout.shortHeight)
-        #expect(KGGlassCircleButtonStyle.pressedScale == TouchResponseStyle.pressedScale)
-        #expect(KGGlassCircleButtonStyle.pressSpring == TouchResponseStyle.springDuration)
     }
 
     @Test func motionStaysGentleAndNeverRepeats() {

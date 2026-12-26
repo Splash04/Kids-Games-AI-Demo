@@ -1,0 +1,46 @@
+{
+  "configurations" : [
+    {
+      "id" : "8F2C6B10-4A3E-4D91-9C2B-1E7A5D3C0001",
+      "name" : "CI",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : true
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "skippedTests" : [
+        "AdultCheckSnapshotTests",
+        "BubbleGardenSnapshotTests",
+        "CharacterArtSnapshotTests",
+        "CompanionDebugSnapshotTests",
+        "CompanionNameSnapshotTests",
+        "ContentPacksSnapshotTests",
+        "CrystalArtSnapshotTests",
+        "GameMenuSnapshotTests",
+        "KGStyleSnapshotTests",
+        "MicrophoneSettingSnapshotTests",
+        "ParentInsightsSnapshotTests",
+        "RunnerArtSnapshotTests",
+        "SensorySetupSnapshotTests",
+        "SkyArtSnapshotTests",
+        "SnapshotSmokeTests",
+        "SoftArtSnapshotTests",
+        "SubscriptionPromptSnapshotTests",
+        "TouchResponseSnapshotTests/restPressedAndReduceMotion()",
+        "YardSnapshotTests"
+      ],
+      "target" : {
+        "containerPath" : "container:KidsGamesApp.xcodeproj",
+        "identifier" : "4B4B000000000000000000D2",
+        "name" : "KidsGamesAppTests"
+      }
+    }
+  ],
+  "version" : 1
+}

@@ -1,12 +1,8 @@
+// DEMO: simplified. Uses the demo game catalog (Puzzle) for the paywall snapshot fixture.
 //
 //  SubscriptionPromptSnapshotTests.swift
 //  KidsGamesAppTests
 // snapshot-covers: "03 iOS/KidsGamesApp/Modules/GameContainer/Views/SubscriptionPromptView.swift"
-//
-//  Snapshots of the paywall a child sees when a locked game is tapped (KG-012, KG-013): the title, what
-//  the subscription opens, «Для взрослых» and «Не сейчас» — no price and no purchase, which sit behind
-//  the parental gate. Russian, at the default and an accessibility text size. Fixed size, light mode,
-//  own window (KG-030).
 //
 
 #if canImport(SnapshotTesting) && canImport(Testing) && canImport(UIKit)
@@ -35,7 +31,7 @@ struct SubscriptionPromptSnapshotTests {
     }
 
     private var prompt: some View {
-        SubscriptionPromptView(requestedGame: .runner)
+        SubscriptionPromptView(requestedGame: .puzzle)
             .environment(services)
             .environment(\.locale, Locale(identifier: "ru"))
             .frame(width: 600, height: 900)
