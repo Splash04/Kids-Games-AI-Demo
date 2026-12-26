@@ -5,6 +5,10 @@
 [![Contract Sync](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/contract-sync.yml/badge.svg)](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/contract-sync.yml)
 [![Leaks Audit](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/leaks-audit.yml/badge.svg)](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/leaks-audit.yml)
 
+<p align="center">
+  <img src="docs/assets/kids-games-demo.gif" alt="Kids-Games-AI-Demo walkthrough" width="320" />
+</p>
+
 By **Ihar Kharytaniuk** ([@Splash04](https://github.com/Splash04) · [LinkedIn](https://www.linkedin.com/in/ihar-kharytaniuk-60357261/))
 
 A curated, single-game (**Puzzle**) public showcase of an accessible, sensory-safe, offline-first
