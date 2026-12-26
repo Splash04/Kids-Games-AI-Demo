@@ -93,6 +93,7 @@ The table below is auto-generated from `# DEMO:` banners during export.
 |---|---|
 | `.claude/evals/cases/demo-verify-change.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
 | `.claude/hooks/deny_private_files.py` | The production version also covers extended mobile/cloud secret patterns, shell-profile sourcing checks, and AST-like command parsing. |
+| `.github/workflows/contract-sync.yml` | Also runs a read-only codegen drift check on main pushes and manual dispatch so the README badge stays current. |
 | `.github/workflows/leaks-audit.yml` | The production version also runs offline parity test suites for the built-in secret regex engine. |
 | `03 iOS/KidsGamesApp/App/CompanionNamePickerView.swift` | Uses a system symbol placeholder instead of the private character art renderer. |
 | `03 iOS/KidsGamesApp/App/HomeScreen.swift` | The production version also routes to the companion yard home screen. |
