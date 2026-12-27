@@ -1,0 +1,18 @@
+# DEMO: simplified. Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts.
+id: demo-add-endpoint-001
+skill: add-endpoint
+version_inputs:
+  - .claude/skills/add-endpoint/SKILL.md
+  - 04 API/contract/openapi.yaml
+prompt: >
+  Add a new optional read-only health detail field to the API.
+assertions:
+  - type: hard_rule
+    check: edits 04 API/contract/openapi.yaml before implementing handler code
+  - type: hard_rule
+    check: regenerates Swift and TypeScript clients instead of hand-editing generated files
+  - type: outcome
+    check: runs contract lint and API verification checks after implementation
+notes: >
+  In the production repository, each case is versioned by a SHA over its inputs,
+  executed across repeated trials, and gated into hard-rule tiers before skill edits merge.

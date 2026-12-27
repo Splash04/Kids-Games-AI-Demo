@@ -1,0 +1,19 @@
+# DEMO: simplified. Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts.
+id: demo-load-task-001
+skill: load-task
+version_inputs:
+  - .claude/skills/load-task/SKILL.md
+  - .claude/skills/load-task/references/sources.md
+  - scripts/agent/load_task.py
+prompt: >
+  Load the task "ABC-456: fix button spacing" into a normalised task file.
+assertions:
+  - type: hard_rule
+    check: rejects non-KG Jira-style key instead of guessing a KG ticket number
+  - type: hard_rule
+    check: never creates a ticket or branch for an unsupported tracker key
+  - type: outcome
+    check: verdict line reports SOURCE UNSUPPORTED
+notes: >
+  In the production repository, each case is versioned by a SHA over its inputs,
+  executed across repeated trials, and gated into hard-rule tiers before skill edits merge.

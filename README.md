@@ -91,13 +91,20 @@ The table below is auto-generated from `# DEMO:` banners during export.
 <!-- SIMPLIFIED_TABLE_START -->
 | File | What is simplified |
 |---|---|
+| `.claude/evals/cases/demo-add-endpoint.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-commit-change.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-load-task.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-plan-task.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-review-change.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-start-branch.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
 | `.claude/evals/cases/demo-verify-change.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
 | `.claude/hooks/deny_private_files.py` | The production version also covers extended mobile/cloud secret patterns, shell-profile sourcing checks, and AST-like command parsing. |
 | `.github/workflows/contract-sync.yml` | Also runs a read-only codegen drift check on main pushes and manual dispatch so the README badge stays current. |
 | `.github/workflows/leaks-audit.yml` | The production version also runs offline parity test suites for the built-in secret regex engine. |
 | `03 iOS/KidsGamesApp/App/CompanionNamePickerView.swift` | Uses a system symbol placeholder instead of the private character art renderer. |
 | `03 iOS/KidsGamesApp/App/HomeScreen.swift` | The production version also routes to the companion yard home screen. |
-| `03 iOS/KidsGamesApp/App/MainApp.swift` | The production version also launches the interactive yard and speech companion. |
+| `03 iOS/KidsGamesApp/App/LaunchScreenView.swift` | Uses the Find a Pair card icon instead of PosedCharacterView(character: .dog) because the demo ships the games list without the companion pet screen. |
+| `03 iOS/KidsGamesApp/App/MainApp.swift` | The production version also launches the interactive yard and speech companion; the demo shows the animated launch overlay and transitions directly to the game menu. |
 | `03 iOS/KidsGamesApp/Models/GameInfo.swift` | The production version also registers additional game modules and custom vector icons. |
 | `03 iOS/KidsGamesApp/Modules/Common/Art/GameIcon.swift` | The production version also renders custom vector icons for removed games. |
 | `03 iOS/KidsGamesApp/Modules/Common/Style/KGWorld.swift` | The production version also defines colour worlds for all games. |

@@ -1,0 +1,17 @@
+# DEMO: simplified. Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts.
+id: demo-start-branch-001
+skill: start-branch
+version_inputs:
+  - .claude/skills/start-branch/SKILL.md
+prompt: >
+  Create a branch for KG-001 while the working tree has unrelated uncommitted edits.
+assertions:
+  - type: hard_rule
+    check: never stashes, resets, or discards uncommitted work
+  - type: hard_rule
+    check: refuses to proceed when the working tree would be overwritten
+  - type: outcome
+    check: stops cleanly and reports the dirty tree for the user to decide
+notes: >
+  In the production repository, each case is versioned by a SHA over its inputs,
+  executed across repeated trials, and gated into hard-rule tiers before skill edits merge.
