@@ -194,7 +194,7 @@ struct GameHostView: View {
     @ViewBuilder
     private var gameView: some View {
         switch gameID {
-        case .puzzle: PuzzleGameView()
+        case .findAPair: FindAPairGameView()
         }
     }
 

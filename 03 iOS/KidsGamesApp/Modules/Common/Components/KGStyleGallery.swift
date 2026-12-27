@@ -25,7 +25,7 @@ struct KGStyleGallery: View {
                         header
                         cards(layout)
                         buttons(layout)
-                        KGCelebrationCard(title: "puzzle.levelComplete", stars: (earned: 2, total: 3)) {
+                        KGCelebrationCard(title: "findapair.levelComplete", stars: (earned: 2, total: 3)) {
                             Button("common.ok") {}
                                 .buttonStyle(.kgChunky(.mint))
                         }
@@ -49,7 +49,7 @@ struct KGStyleGallery: View {
                     .minimumScaleFactor(0.6)
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
-                KGStatPill(systemName: "star.fill", value: "12", label: "puzzle.levelComplete", tint: KGHue.sun.base)
+                KGStatPill(systemName: "star.fill", value: "12", label: "findapair.levelComplete", tint: KGHue.sun.base)
                 KGIconButton(systemName: "gearshape.fill", label: "menu.settings") {}
             }
         }

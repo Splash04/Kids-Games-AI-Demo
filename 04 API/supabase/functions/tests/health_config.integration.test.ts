@@ -23,7 +23,7 @@ Deno.test("integration: GET /config matches contract example", async () => {
     minimumSupportedVersion: "1.0.0",
     ttlSeconds: 3600,
     features: { contentPacks: true, parentInsights: true },
-    games: { puzzle: { enabled: true }, bubbleGarden: { enabled: true } },
+    games: { find_a_pair: { enabled: true }, bubbleGarden: { enabled: true } },
   });
 });
 

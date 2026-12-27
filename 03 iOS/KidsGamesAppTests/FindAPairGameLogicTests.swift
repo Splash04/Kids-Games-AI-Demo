@@ -1,5 +1,5 @@
 //
-//  PuzzleGameLogicTests.swift
+//  FindAPairGameLogicTests.swift
 //  KidsGamesAppTests
 //
 //  Feature 2 logic: level sizing, Fisher–Yates shuffle integrity, match
@@ -11,10 +11,10 @@
 @testable import KidsGamesApp
 import Testing
 
-struct PuzzleGameLogicTests {
+struct FindAPairGameLogicTests {
 
-    private func makeLogic(level: Int, seed: UInt64 = 42) -> PuzzleGameLogic {
-        let logic = PuzzleGameLogic()
+    private func makeLogic(level: Int, seed: UInt64 = 42) -> FindAPairGameLogic {
+        let logic = FindAPairGameLogic()
         var rng = SeededGenerator(seed: seed)
         logic.startLevel(level, using: &rng)
         return logic
@@ -94,13 +94,13 @@ struct PuzzleGameLogicTests {
 
     // MARK: - Helpers
 
-    private func firstPairIndices(in logic: PuzzleGameLogic) throws -> (Int, Int) {
+    private func firstPairIndices(in logic: FindAPairGameLogic) throws -> (Int, Int) {
         let symbol = logic.tiles[0].symbol
         let partner = try #require(logic.tiles.indices.first { $0 != 0 && logic.tiles[$0].symbol == symbol })
         return (0, partner)
     }
 
-    private func firstMismatchIndices(in logic: PuzzleGameLogic) throws -> (Int, Int) {
+    private func firstMismatchIndices(in logic: FindAPairGameLogic) throws -> (Int, Int) {
         let symbol = logic.tiles[0].symbol
         let other = try #require(logic.tiles.indices.first { logic.tiles[$0].symbol != symbol })
         return (0, other)

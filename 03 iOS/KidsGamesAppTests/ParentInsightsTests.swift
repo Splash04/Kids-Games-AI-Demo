@@ -90,7 +90,7 @@ private nonisolated func utcDate(_ year: Int, _ month: Int, _ day: Int) -> Date 
 }
 
 struct ParentInsightsBinTests {
-    @Test func mapsActiveDaysAndPuzzleLevelsToContractBins() {
+    @Test func mapsActiveDaysAndFindAPairLevelsToContractBins() {
         #expect(ActiveDaysBin.from(activeDays: 0) == .zero)
         #expect(ActiveDaysBin.from(activeDays: 1) == .oneToTwo)
         #expect(ActiveDaysBin.from(activeDays: 2) == .oneToTwo)
@@ -99,15 +99,15 @@ struct ParentInsightsBinTests {
         #expect(ActiveDaysBin.from(activeDays: 5) == .fiveToSeven)
         #expect(ActiveDaysBin.from(activeDays: 7) == .fiveToSeven)
 
-        #expect(PuzzleLevelsBin.from(completedLevels: 0) == .zero)
-        #expect(PuzzleLevelsBin.from(completedLevels: 1) == .oneToTwo)
-        #expect(PuzzleLevelsBin.from(completedLevels: 2) == .oneToTwo)
-        #expect(PuzzleLevelsBin.from(completedLevels: 3) == .threeToFive)
-        #expect(PuzzleLevelsBin.from(completedLevels: 5) == .threeToFive)
-        #expect(PuzzleLevelsBin.from(completedLevels: 6) == .sixToTen)
-        #expect(PuzzleLevelsBin.from(completedLevels: 10) == .sixToTen)
-        #expect(PuzzleLevelsBin.from(completedLevels: 11) == .elevenPlus)
-        #expect(PuzzleLevelsBin.from(completedLevels: 42) == .elevenPlus)
+        #expect(FindAPairLevelsBin.from(completedLevels: 0) == .zero)
+        #expect(FindAPairLevelsBin.from(completedLevels: 1) == .oneToTwo)
+        #expect(FindAPairLevelsBin.from(completedLevels: 2) == .oneToTwo)
+        #expect(FindAPairLevelsBin.from(completedLevels: 3) == .threeToFive)
+        #expect(FindAPairLevelsBin.from(completedLevels: 5) == .threeToFive)
+        #expect(FindAPairLevelsBin.from(completedLevels: 6) == .sixToTen)
+        #expect(FindAPairLevelsBin.from(completedLevels: 10) == .sixToTen)
+        #expect(FindAPairLevelsBin.from(completedLevels: 11) == .elevenPlus)
+        #expect(FindAPairLevelsBin.from(completedLevels: 42) == .elevenPlus)
     }
 
     @Test func computesPreviousUTCISOWeekAcrossYearBoundary() {
@@ -136,12 +136,12 @@ struct ParentInsightsBinTests {
 
         let bins = InsightBins.compute(
             usageDays: usage,
-            puzzleLevelsCompleted: 7,
+            findAPairLevelsCompleted: 7,
             forWeek: "2026-W51"
         )
         #expect(bins.week == "2026-W51")
         #expect(bins.activeDays == .threeToFour)
-        #expect(bins.puzzleLevels == .sixToTen)
+        #expect(bins.findAPairLevels == .sixToTen)
         #expect(bins.apiItems.count == 2)
     }
 
@@ -158,12 +158,12 @@ struct ParentInsightsBinTests {
         #expect(typicalDays.localizationKey == "parent.insights.band.activeDays.typical")
         #expect(typicalDays.systemImage == "leaf.fill")
 
-        let steadyLevels = InsightBandResult(metric: .puzzleLevels, week: "2026-W51", band: .top10, cohortSize: 50)
-        #expect(steadyLevels.localizationKey == "parent.insights.band.puzzleLevels.steady")
+        let steadyLevels = InsightBandResult(metric: .findAPairLevels, week: "2026-W51", band: .top10, cohortSize: 50)
+        #expect(steadyLevels.localizationKey == "parent.insights.band.findAPairLevels.steady")
         #expect(steadyLevels.systemImage == "sparkles")
 
-        let typicalLevels = InsightBandResult(metric: .puzzleLevels, week: "2026-W51", band: .typical, cohortSize: 30)
-        #expect(typicalLevels.localizationKey == "parent.insights.band.puzzleLevels.typical")
+        let typicalLevels = InsightBandResult(metric: .findAPairLevels, week: "2026-W51", band: .typical, cohortSize: 30)
+        #expect(typicalLevels.localizationKey == "parent.insights.band.findAPairLevels.typical")
         #expect(typicalLevels.systemImage == "leaf.fill")
     }
 }
@@ -185,7 +185,7 @@ struct ParentInsightsServiceTests {
             container: container,
             userService: userService,
             usageProvider: { [UsageDayRecord(date: utcDate(2026, 12, 16), secondsPlayed: 300)] },
-            completedPuzzleLevelsProvider: { 4 },
+            completedFindAPairLevelsProvider: { 4 },
             isRemoteEnabledProvider: { remoteEnabled },
             submitter: { week, items, id in await recorder.submit(week: week, items: items, nonce: id) },
             bandFetcher: { metric, week, bin in await recorder.fetchBand(metric: metric, week: week, bin: bin) },
@@ -279,7 +279,7 @@ struct ParentInsightsServiceTests {
         let stale = InsightQueueItem(
             week: "2026-W48",
             activeDaysBin: "1-2",
-            puzzleLevelsBin: "0",
+            findAPairLevelsBin: "0",
             queuedAt: now.addingTimeInterval(-21 * 86_400)
         )
         container.mainContext.insert(stale)

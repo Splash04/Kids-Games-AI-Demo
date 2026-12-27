@@ -52,7 +52,7 @@ function storekitFixtureJws(overrides: Record<string, unknown> = {}): string {
 
 const FREE_PACK: PackCatalogEntry = {
   id: "starter",
-  game: "puzzle",
+  game: "find_a_pair",
   tier: "free",
   unlock: { type: "none" },
   productIds: [],
@@ -66,7 +66,7 @@ const FREE_PACK: PackCatalogEntry = {
 
 const PREMIUM_PACK: PackCatalogEntry = {
   id: "ocean-premium",
-  game: "puzzle",
+  game: "find_a_pair",
   tier: "premium",
   unlock: { type: "none" },
   productIds: ALLOWED_PRODUCTS,
@@ -305,7 +305,7 @@ Deno.test("entitlements endpoint: mints token and never logs transaction", async
 Deno.test("packs endpoint: lists published packs with productId only on premium", async () => {
   const { deps } = makePacksDeps();
   const res = await handlePacks(
-    new Request("http://localhost/functions/v1/packs?game=puzzle"),
+    new Request("http://localhost/functions/v1/packs?game=find_a_pair"),
     deps,
   );
   assertEquals(res.status, 200);
@@ -373,7 +373,7 @@ Deno.test("packs endpoint: seasonal freeWindow allows download inside [start, en
 
   // List exposes freeWindow
   const listRes = await handlePacks(
-    new Request("http://localhost/functions/v1/packs?game=puzzle"),
+    new Request("http://localhost/functions/v1/packs?game=find_a_pair"),
     makeSeasonalDeps("2026-12-25T12:00:00Z"),
   );
   assertEquals(listRes.status, 200);

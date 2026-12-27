@@ -13,7 +13,7 @@ create table public.insight_submissions (
   ),
   constraint insight_submissions_metric_bin_check check (
     (metric = 'activeDays' and bin in ('0', '1-2', '3-4', '5-7'))
-    or (metric = 'puzzleLevels' and bin in ('0', '1-2', '3-5', '6-10', '11+'))
+    or (metric = 'findAPairLevels' and bin in ('0', '1-2', '3-5', '6-10', '11+'))
   )
 );
 
@@ -56,7 +56,7 @@ begin
       when '5-7' then 3
       else null
     end;
-  elsif p_metric = 'puzzleLevels' then
+  elsif p_metric = 'findAPairLevels' then
     v_target_rank := case p_bin
       when '0' then 0
       when '1-2' then 1
@@ -86,7 +86,7 @@ begin
             when '3-4' then 2
             when '5-7' then 3
           end
-        when s.metric = 'puzzleLevels' then
+        when s.metric = 'findAPairLevels' then
           case s.bin
             when '0' then 0
             when '1-2' then 1

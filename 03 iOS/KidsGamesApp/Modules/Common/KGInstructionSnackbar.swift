@@ -39,7 +39,7 @@ struct KGInstructionSnackbar: View {
                 Text(textKey)
                     .font(.body.weight(.semibold))
                     .foregroundStyle(Color.kgText)
-                    // In a game's own stack (Puzzle) the text keeps its full height
+                    // In a game's own stack (Find a Pair) the text keeps its full height
                     // instead of being squeezed by the grid in short layouts.
                     .fixedSize(horizontal: false, vertical: true)
             }

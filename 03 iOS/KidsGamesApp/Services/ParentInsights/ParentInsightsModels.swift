@@ -44,14 +44,14 @@ nonisolated enum ActiveDaysBin: String, Codable, Sendable, Equatable, CaseIterab
     }
 }
 
-nonisolated enum PuzzleLevelsBin: String, Codable, Sendable, Equatable, CaseIterable {
+nonisolated enum FindAPairLevelsBin: String, Codable, Sendable, Equatable, CaseIterable {
     case zero = "0"
     case oneToTwo = "1-2"
     case threeToFive = "3-5"
     case sixToTen = "6-10"
     case elevenPlus = "11+"
 
-    static func from(completedLevels: Int) -> PuzzleLevelsBin {
+    static func from(completedLevels: Int) -> FindAPairLevelsBin {
         switch max(0, completedLevels) {
         case 0: .zero
         case 1...2: .oneToTwo
@@ -61,7 +61,7 @@ nonisolated enum PuzzleLevelsBin: String, Codable, Sendable, Equatable, CaseIter
         }
     }
 
-    var apiItemBin: Components.Schemas.PuzzleLevelsInsightItem.binPayload {
+    var apiItemBin: Components.Schemas.FindAPairLevelsInsightItem.binPayload {
         switch self {
         case .zero: ._0
         case .oneToTwo: ._1_hyphen_2
@@ -90,19 +90,19 @@ nonisolated struct UsageDayRecord: Sendable, Equatable {
 nonisolated struct InsightBins: Sendable, Equatable {
     let week: String
     let activeDays: ActiveDaysBin
-    let puzzleLevels: PuzzleLevelsBin
+    let findAPairLevels: FindAPairLevelsBin
 
     var apiItems: [Components.Schemas.InsightItem] {
         [
             .activeDays(.init(metric: .activeDays, bin: activeDays.apiItemBin)),
-            .puzzleLevels(.init(metric: .puzzleLevels, bin: puzzleLevels.apiItemBin))
+            .findAPairLevels(.init(metric: .findAPairLevels, bin: findAPairLevels.apiItemBin))
         ]
     }
 
-    /// Computes coarse weekly bins from local daily usage rows and completed Puzzle levels.
+    /// Computes coarse weekly bins from local daily usage rows and completed Find a Pair levels.
     static func compute(
         usageDays: [UsageDayRecord],
-        puzzleLevelsCompleted: Int,
+        findAPairLevelsCompleted: Int,
         forWeek week: String,
         calendar: Calendar = InsightWeek.utcCalendar
     ) -> InsightBins {
@@ -116,7 +116,7 @@ nonisolated struct InsightBins: Sendable, Equatable {
         return InsightBins(
             week: week,
             activeDays: .from(activeDays: activeDates.count),
-            puzzleLevels: .from(completedLevels: puzzleLevelsCompleted)
+            findAPairLevels: .from(completedLevels: findAPairLevelsCompleted)
         )
     }
 }
@@ -160,10 +160,10 @@ nonisolated struct InsightBandResult: Sendable, Equatable {
             "parent.insights.band.activeDays.consistent"
         case (.activeDays, .typical):
             "parent.insights.band.activeDays.typical"
-        case (.puzzleLevels, .top1), (.puzzleLevels, .top10), (.puzzleLevels, .top25):
-            "parent.insights.band.puzzleLevels.steady"
-        case (.puzzleLevels, .typical):
-            "parent.insights.band.puzzleLevels.typical"
+        case (.findAPairLevels, .top1), (.findAPairLevels, .top10), (.findAPairLevels, .top25):
+            "parent.insights.band.findAPairLevels.steady"
+        case (.findAPairLevels, .typical):
+            "parent.insights.band.findAPairLevels.typical"
         }
     }
 
@@ -182,7 +182,7 @@ nonisolated struct InsightBandResult: Sendable, Equatable {
 nonisolated struct InsightBandsSnapshot: Sendable, Equatable {
     let week: String
     let activeDays: InsightBandResult
-    let puzzleLevels: InsightBandResult
+    let findAPairLevels: InsightBandResult
 }
 
 nonisolated enum ParentInsightsState: Sendable, Equatable {

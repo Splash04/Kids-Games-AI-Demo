@@ -1,5 +1,5 @@
 //
-//  PuzzleGameView.swift
+//  FindAPairGameView.swift
 //  KidsGamesApp
 //
 //  Feature 2 main container: level label, tile grid, and the auto-advancing
@@ -8,10 +8,10 @@
 
 import SwiftUI
 
-struct PuzzleGameView: View {
+struct FindAPairGameView: View {
     @Environment(AppServices.self) private var services
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var logic = PuzzleGameLogic()
+    @State private var logic = FindAPairGameLogic()
     @State private var showInstruction = true
 
     private let columns = [
@@ -20,14 +20,14 @@ struct PuzzleGameView: View {
 
     var body: some View {
         VStack(spacing: DesignMetrics.spacing) {
-            Text("puzzle.level \(logic.level)")
+            Text("findapair.level \(logic.level)")
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(Color.kgText)
-                .accessibilityIdentifier("puzzle.level")
+                .accessibilityIdentifier("findapair.level")
 
             // Below the label, not over it (KG-041): the grid starts under the
             // snackbar and moves up when it fades.
-            KGInstructionSnackbar(textKey: "puzzle.hint", symbolName: "hand.tap.fill", isPresented: $showInstruction)
+            KGInstructionSnackbar(textKey: "findapair.hint", symbolName: "hand.tap.fill", isPresented: $showInstruction)
 
             ScrollView {
                 LazyVGrid(columns: columns, spacing: DesignMetrics.spacing) {
@@ -59,8 +59,8 @@ struct PuzzleGameView: View {
                     logic.resolveMismatch()
                 }
             case .levelComplete:
-                services.analytics.logLevelComplete(.puzzle, level: logic.level)
-                services.progress.setLevel(logic.level + 1, for: .puzzle)
+                services.analytics.logLevelComplete(.findAPair, level: logic.level)
+                services.progress.setLevel(logic.level + 1, for: .findAPair)
                 // Spec: auto-advance after 2s.
                 Task {
                     try? await Task.sleep(for: .seconds(2))
@@ -75,13 +75,13 @@ struct PuzzleGameView: View {
                 let symbols = services.contentPacks.enabledSymbols(
                     for: services.localization.currentLanguage.rawValue
                 )
-                logic.startLevel(services.progress.progress(for: .puzzle).currentLevel, symbols: symbols)
+                logic.startLevel(services.progress.progress(for: .findAPair).currentLevel, symbols: symbols)
             }
         }
     }
 }
 
 #Preview {
-    PuzzleGameView()
+    FindAPairGameView()
         .environment(PreviewSupport.services())
 }

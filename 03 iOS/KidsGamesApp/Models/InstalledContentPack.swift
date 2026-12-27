@@ -16,7 +16,7 @@ extension SchemaV10 {
         #Unique<InstalledContentPack>([\.packID])
 
         var packID: String = ""
-        var gameID: String = "puzzle"
+        var gameID: String = "find_a_pair"
         var version: Int = 1
         var tier: String = "free"
         var sizeBytes: Int = 0
@@ -29,7 +29,7 @@ extension SchemaV10 {
 
         init(
             packID: String,
-            gameID: String = "puzzle",
+            gameID: String = "find_a_pair",
             version: Int,
             tier: String,
             sizeBytes: Int,

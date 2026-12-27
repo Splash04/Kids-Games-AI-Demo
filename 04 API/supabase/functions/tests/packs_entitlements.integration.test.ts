@@ -14,9 +14,12 @@ function b64url(obj: unknown): string {
 Deno.test("integration: list packs, free download, premium gated by verifyEntitlement", async () => {
   const { baseUrl, headers } = await getApiTestConfig();
 
-  const listRes = await fetch(`${baseUrl}/functions/v1/packs?game=puzzle`, {
-    headers,
-  });
+  const listRes = await fetch(
+    `${baseUrl}/functions/v1/packs?game=find_a_pair`,
+    {
+      headers,
+    },
+  );
   assertEquals(listRes.status, 200);
   const catalog = await listRes.json();
   assertEquals(catalog.packs.length >= 3, true);

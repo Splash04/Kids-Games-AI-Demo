@@ -79,8 +79,8 @@ struct ParentInsightsView: View {
                 result: snapshot.activeDays
             )
             bandRow(
-                title: "parent.insights.metric.puzzleLevels",
-                result: snapshot.puzzleLevels
+                title: "parent.insights.metric.findAPairLevels",
+                result: snapshot.findAPairLevels
             )
             Text(verbatim: snapshot.week)
                 .font(.footnote)

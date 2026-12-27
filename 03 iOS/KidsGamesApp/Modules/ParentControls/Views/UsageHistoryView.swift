@@ -10,9 +10,10 @@ import SwiftUI
 
 struct UsageHistoryView: View {
     @Environment(AppServices.self) private var services
+    @Environment(\.locale) private var locale
+    @State private var days: [DayUsage] = []
 
     var body: some View {
-        let days = lastSevenDays()
         let maxMinutes = max(days.map(\.minutes).max() ?? 0, 1)
 
         HStack(alignment: .bottom, spacing: 10) {
@@ -33,7 +34,11 @@ struct UsageHistoryView: View {
                 .accessibilityLabel("\(day.label): \(day.minutes) min")
             }
         }
+        .frame(minHeight: 112)
         .padding(.vertical, 8)
+        .task(id: locale) {
+            days = lastSevenDays()
+        }
     }
 
     private struct DayUsage {
@@ -46,15 +51,16 @@ struct UsageHistoryView: View {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
         let history = services.timeLimits.usageHistory(days: 7)
-        let formatter = DateFormatter()
-        formatter.dateFormat = "EEEEE" // single-letter weekday
+        var minutesByDay: [Date: Int] = [:]
+        for row in history {
+            let day = calendar.startOfDay(for: row.usageDate)
+            minutesByDay[day, default: 0] += row.minutesPlayed
+        }
 
         return (0..<7).reversed().compactMap { offset in
             guard let date = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
-            let minutes = history
-                .filter { calendar.isDate($0.usageDate, inSameDayAs: date) }
-                .reduce(0) { $0 + $1.minutesPlayed }
-            return DayUsage(date: date, label: formatter.string(from: date), minutes: minutes)
+            let label = date.formatted(.dateTime.weekday(.narrow).locale(locale))
+            return DayUsage(date: date, label: label, minutes: minutesByDay[date] ?? 0)
         }
     }
 }

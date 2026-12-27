@@ -141,14 +141,14 @@ export function handlePacks(
       if (subpath === "") {
         requireMethod(r, ["GET"]);
         const query = parseQuery(url, ["game"]);
-        if (query.game !== "puzzle") {
+        if (query.game !== "find_a_pair") {
           throw new ApiError(
             "invalid_request",
-            "Query parameter game must be puzzle.",
+            "Query parameter game must be find_a_pair.",
           );
         }
 
-        const entries = await deps.listPublishedPacks("puzzle");
+        const entries = await deps.listPublishedPacks("find_a_pair");
         const body: PackListResponse = {
           packs: entries.map(toPackSummary),
         };

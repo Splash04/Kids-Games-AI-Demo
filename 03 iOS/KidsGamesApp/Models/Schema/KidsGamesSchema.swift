@@ -143,7 +143,7 @@ enum SchemaV7: VersionedSchema {
     }
 }
 
-/// Adds `InstalledContentPack` for verified downloaded Puzzle packs (KG-121).
+/// Adds `InstalledContentPack` for verified downloaded Find a Pair packs (KG-121).
 /// Its models are frozen in `SchemaV8.swift`.
 enum SchemaV8: VersionedSchema {
     static var versionIdentifier: Schema.Version { Schema.Version(8, 0, 0) }

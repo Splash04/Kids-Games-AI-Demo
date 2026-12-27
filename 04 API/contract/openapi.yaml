@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Kids-Games API
-  version: 1.2.0
+  version: 2.0.0
   summary: Optional, privacy-safe Supabase Edge Functions API for Kids-Games.
   description: |
     Single source of truth for the Kids-Games backend under `04 API/`.
@@ -111,7 +111,7 @@ paths:
                       contentPacks: true
                       parentInsights: true
                     games:
-                      puzzle:
+                      find_a_pair:
                         enabled: true
                       bubbleGarden:
                         enabled: true
@@ -136,7 +136,7 @@ paths:
           description: Game identifier
           schema:
             $ref: "#/components/schemas/GameId"
-          example: puzzle
+          example: find_a_pair
       responses:
         "200":
           description: Pack catalog
@@ -145,12 +145,12 @@ paths:
               schema:
                 $ref: "#/components/schemas/PackListResponse"
               examples:
-                puzzleCatalog:
-                  summary: Starter, unlockable, and premium Puzzle packs
+                findAPairCatalog:
+                  summary: Starter, unlockable, and premium Find a Pair packs
                   value:
                     packs:
                       - id: starter
-                        game: puzzle
+                        game: find_a_pair
                         version: 1
                         title:
                           en: Animals (Starter)
@@ -162,7 +162,7 @@ paths:
                         sizeBytes: 512000
                         thumbnailPath: starter/thumb.png
                       - id: garden-friends
-                        game: puzzle
+                        game: find_a_pair
                         version: 1
                         title:
                           en: Garden Friends
@@ -175,7 +175,7 @@ paths:
                         sizeBytes: 768000
                         thumbnailPath: garden-friends/thumb.png
                       - id: ocean-premium
-                        game: puzzle
+                        game: find_a_pair
                         version: 1
                         title:
                           en: Ocean
@@ -349,7 +349,7 @@ paths:
                   items:
                     - metric: activeDays
                       bin: 3-4
-                    - metric: puzzleLevels
+                    - metric: findAPairLevels
                       bin: 3-5
                   nonce: 550e8400-e29b-41d4-a716-446655440000
       responses:
@@ -465,7 +465,7 @@ paths:
                 value:
                   feedbackId: 660e8400-e29b-41d4-a716-446655440000
                   feedbackType: bug_report
-                  title: Audio stutter in Puzzle
+                  title: Audio stutter in Find a Pair
                   message: Short pause when placing a tile.
                   consent: true
                   appVersion: 1.0.0
@@ -633,7 +633,7 @@ components:
     GameId:
       type: string
       enum:
-        - puzzle
+        - find_a_pair
 
     PackId:
       type: string
@@ -941,7 +941,7 @@ components:
       type: string
       enum:
         - activeDays
-        - puzzleLevels
+        - findAPairLevels
 
     ActiveDaysInsightItem:
       type: object
@@ -962,7 +962,7 @@ components:
             - 3-4
             - 5-7
 
-    PuzzleLevelsInsightItem:
+    FindAPairLevelsInsightItem:
       type: object
       additionalProperties: false
       required:
@@ -972,7 +972,7 @@ components:
         metric:
           type: string
           enum:
-            - puzzleLevels
+            - findAPairLevels
         bin:
           type: string
           enum:
@@ -985,12 +985,12 @@ components:
     InsightItem:
       oneOf:
         - $ref: "#/components/schemas/ActiveDaysInsightItem"
-        - $ref: "#/components/schemas/PuzzleLevelsInsightItem"
+        - $ref: "#/components/schemas/FindAPairLevelsInsightItem"
       discriminator:
         propertyName: metric
         mapping:
           activeDays: "#/components/schemas/ActiveDaysInsightItem"
-          puzzleLevels: "#/components/schemas/PuzzleLevelsInsightItem"
+          findAPairLevels: "#/components/schemas/FindAPairLevelsInsightItem"
 
     InsightsSubmission:
       type: object

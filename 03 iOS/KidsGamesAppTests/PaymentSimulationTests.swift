@@ -1,4 +1,4 @@
-// DEMO: simplified. Checks subscription state directly because only the free Puzzle game ships in the demo catalog.
+// DEMO: simplified. Checks subscription state directly because only the free Find a Pair game ships in the demo catalog.
 //
 //  PaymentSimulationTests.swift
 //  KidsGamesAppTests
@@ -39,9 +39,9 @@ struct PaymentSimulationTests {
 
     @Test func eachModeDecidesAccess() async {
         defer { PaymentSimulationStore(key: key).save(.real) }
-        #expect(service(.free).canAccessGame(.puzzle), "a free game stays open")
+        #expect(service(.free).canAccessGame(.findAPair), "a free game stays open")
         #expect(!service(.real).isSubscriptionActive, "real follows the store: nothing bought")
-        #expect(service(.real).canAccessGame(.puzzle))
+        #expect(service(.real).canAccessGame(.findAPair))
         #expect(service(.subscribed).isSubscriptionActive)
         let paid = FakeStoreClient()
         paid.entitlements = [FakeStoreClient.monthly()]

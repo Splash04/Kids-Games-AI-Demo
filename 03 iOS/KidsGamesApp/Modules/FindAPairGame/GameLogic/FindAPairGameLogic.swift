@@ -1,5 +1,5 @@
 //
-//  PuzzleGameLogic.swift
+//  FindAPairGameLogic.swift
 //  KidsGamesApp
 //
 //  Feature 2 game logic: pair-matching with no timer, no lives, no score.
@@ -13,7 +13,7 @@ import Foundation
 import Observation
 
 @Observable
-final class PuzzleGameLogic {
+final class FindAPairGameLogic {
     struct Tile: Identifiable, Equatable {
         let id = UUID()
         let symbol: TileSymbol

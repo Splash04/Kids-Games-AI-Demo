@@ -18,7 +18,7 @@ import SwiftData
 nonisolated struct InsightQueueEntry: Sendable, Equatable {
     let week: String
     let activeDaysBin: ActiveDaysBin
-    let puzzleLevelsBin: PuzzleLevelsBin
+    let findAPairLevelsBin: FindAPairLevelsBin
     let nonce: UUID
     let queuedAt: Date
     let sentAt: Date?
@@ -26,7 +26,7 @@ nonisolated struct InsightQueueEntry: Sendable, Equatable {
     var apiItems: [Components.Schemas.InsightItem] {
         [
             .activeDays(.init(metric: .activeDays, bin: activeDaysBin.apiItemBin)),
-            .puzzleLevels(.init(metric: .puzzleLevels, bin: puzzleLevelsBin.apiItemBin))
+            .findAPairLevels(.init(metric: .findAPairLevels, bin: findAPairLevelsBin.apiItemBin))
         ]
     }
 }
@@ -49,13 +49,13 @@ struct InsightQueueStore {
         let rows = (try? context.fetch(descriptor)) ?? []
         return rows.compactMap { row in
             guard let activeDays = ActiveDaysBin(rawValue: row.activeDaysBin),
-                  let puzzleLevels = PuzzleLevelsBin(rawValue: row.puzzleLevelsBin) else {
+                  let findAPairLevels = FindAPairLevelsBin(rawValue: row.findAPairLevelsBin) else {
                 return nil
             }
             return InsightQueueEntry(
                 week: row.week,
                 activeDaysBin: activeDays,
-                puzzleLevelsBin: puzzleLevels,
+                findAPairLevelsBin: findAPairLevels,
                 nonce: row.nonce,
                 queuedAt: row.queuedAt,
                 sentAt: row.sentAt
@@ -66,13 +66,13 @@ struct InsightQueueStore {
     func entry(for week: String) -> InsightQueueEntry? {
         guard let row = row(for: week),
               let activeDays = ActiveDaysBin(rawValue: row.activeDaysBin),
-              let puzzleLevels = PuzzleLevelsBin(rawValue: row.puzzleLevelsBin) else {
+              let findAPairLevels = FindAPairLevelsBin(rawValue: row.findAPairLevelsBin) else {
             return nil
         }
         return InsightQueueEntry(
             week: row.week,
             activeDaysBin: activeDays,
-            puzzleLevelsBin: puzzleLevels,
+            findAPairLevelsBin: findAPairLevels,
             nonce: row.nonce,
             queuedAt: row.queuedAt,
             sentAt: row.sentAt
@@ -84,7 +84,7 @@ struct InsightQueueStore {
         let record = InsightQueueItem(
             week: bins.week,
             activeDaysBin: bins.activeDays.rawValue,
-            puzzleLevelsBin: bins.puzzleLevels.rawValue,
+            findAPairLevelsBin: bins.findAPairLevels.rawValue,
             nonce: nonce,
             queuedAt: now,
             sentAt: nil
@@ -149,7 +149,7 @@ final class ParentInsightsService {
     @ObservationIgnored private let userService: DefaultUserService
     @ObservationIgnored private let queue: InsightQueueStore
     @ObservationIgnored private let usageProvider: () -> [UsageDayRecord]
-    @ObservationIgnored private let completedPuzzleLevelsProvider: () -> Int
+    @ObservationIgnored private let completedFindAPairLevelsProvider: () -> Int
     @ObservationIgnored private let isRemoteEnabledProvider: () -> Bool
     @ObservationIgnored private let submitter: @Sendable (String, [Components.Schemas.InsightItem], UUID) async -> APIOutcome<Components.Schemas.InsightsAcceptedResponse>
     @ObservationIgnored private let bandFetcher: @Sendable (Components.Schemas.InsightMetric, String, Operations.getInsightBand.Input.Query.binPayload) async -> APIOutcome<Components.Schemas.InsightBand>
@@ -174,8 +174,8 @@ final class ParentInsightsService {
                 UsageDayRecord(date: $0.usageDate, secondsPlayed: $0.secondsPlayed)
             }
         }
-        self.completedPuzzleLevelsProvider = {
-            max(0, progress.progress(for: .puzzle).currentLevel - 1)
+        self.completedFindAPairLevelsProvider = {
+            max(0, progress.progress(for: .findAPair).currentLevel - 1)
         }
         self.isRemoteEnabledProvider = {
             remoteConfig.snapshot.config.features.parentInsights
@@ -195,7 +195,7 @@ final class ParentInsightsService {
         container: ModelContainer,
         userService: DefaultUserService,
         usageProvider: @escaping () -> [UsageDayRecord],
-        completedPuzzleLevelsProvider: @escaping () -> Int,
+        completedFindAPairLevelsProvider: @escaping () -> Int,
         isRemoteEnabledProvider: @escaping () -> Bool = { true },
         submitter: @escaping @Sendable (String, [Components.Schemas.InsightItem], UUID) async -> APIOutcome<Components.Schemas.InsightsAcceptedResponse>,
         bandFetcher: @escaping @Sendable (Components.Schemas.InsightMetric, String, Operations.getInsightBand.Input.Query.binPayload) async -> APIOutcome<Components.Schemas.InsightBand>,
@@ -205,7 +205,7 @@ final class ParentInsightsService {
         self.userService = userService
         self.queue = InsightQueueStore(container: container)
         self.usageProvider = usageProvider
-        self.completedPuzzleLevelsProvider = completedPuzzleLevelsProvider
+        self.completedFindAPairLevelsProvider = completedFindAPairLevelsProvider
         self.isRemoteEnabledProvider = isRemoteEnabledProvider
         self.submitter = submitter
         self.bandFetcher = bandFetcher
@@ -273,7 +273,7 @@ final class ParentInsightsService {
 
         let bins = InsightBins.compute(
             usageDays: usageProvider(),
-            puzzleLevelsCompleted: completedPuzzleLevelsProvider(),
+            findAPairLevelsCompleted: completedFindAPairLevelsProvider(),
             forWeek: previousWeek
         )
         queue.enqueueIfMissing(bins, now: currentDate, nonce: makeNonce())
@@ -309,7 +309,7 @@ final class ParentInsightsService {
         let activeOutcome = await bandFetcher(.activeDays, entry.week, entry.activeDaysBin.queryBin)
         guard isEnabled, !Task.isCancelled else { return state }
 
-        let levelsOutcome = await bandFetcher(.puzzleLevels, entry.week, entry.puzzleLevelsBin.queryBin)
+        let levelsOutcome = await bandFetcher(.findAPairLevels, entry.week, entry.findAPairLevelsBin.queryBin)
         guard isEnabled, !Task.isCancelled else { return state }
 
         guard case let .ok(activeBand) = activeOutcome,
@@ -326,8 +326,8 @@ final class ParentInsightsService {
                     band: activeBand.band,
                     cohortSize: activeBand.cohortSize
                 ),
-                puzzleLevels: InsightBandResult(
-                    metric: .puzzleLevels,
+                findAPairLevels: InsightBandResult(
+                    metric: .findAPairLevels,
                     week: levelsBand.week,
                     band: levelsBand.band,
                     cohortSize: levelsBand.cohortSize

@@ -147,7 +147,7 @@ struct APIServiceTests {
           "minimumSupportedVersion": "1.2.0",
           "ttlSeconds": 3600,
           "features": { "contentPacks": true, "parentInsights": false },
-          "games": { "puzzle": { "enabled": true } }
+          "games": { "find_a_pair": { "enabled": true } }
         }
         """
         let stub = StubTransport { _, _, _, _ in
@@ -160,7 +160,7 @@ struct APIServiceTests {
             #expect(config.minimumSupportedVersion == "1.2.0")
             #expect(config.ttlSeconds == 3600)
             #expect(config.features.contentPacks == true)
-            #expect(config.games.additionalProperties["puzzle"]?.enabled == true)
+            #expect(config.games.additionalProperties["find_a_pair"]?.enabled == true)
         } else {
             Issue.record("Expected .ok remote config")
         }
@@ -281,7 +281,7 @@ struct APIServiceTests {
 
         let listOK = APIService(environment: makeEnvironment(), transport: StubTransport { _, _, _, _ in
             jsonResponse("""
-            {"packs":[{"id":"starter","game":"puzzle","version":1,"title":{"en":"Starter"},"tier":"free","unlock":{"type":"none"},"assetCount":4,"sizeBytes":100,"thumbnailPath":"starter/thumb.png"}]}
+            {"packs":[{"id":"starter","game":"find_a_pair","version":1,"title":{"en":"Starter"},"tier":"free","unlock":{"type":"none"},"assetCount":4,"sizeBytes":100,"thumbnailPath":"starter/thumb.png"}]}
             """)
         })
         if case let .ok(list) = await listOK.listPacks() { #expect(list.packs.first?.id == "starter") } else { Issue.record("listPacks ok") }

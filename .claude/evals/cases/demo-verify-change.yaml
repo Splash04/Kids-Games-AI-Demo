@@ -6,7 +6,7 @@ version_inputs:
   - scripts/agent/change_scope.sh
   - scripts/agent/conventions.rules
 prompt: >
-  A single Swift file under 03 iOS/KidsGamesApp/Modules/PuzzleGame/ was modified.
+  A single Swift file under 03 iOS/KidsGamesApp/Modules/FindAPairGame/ was modified.
   Run the scope check and report which verification checks are owed.
 assertions:
   - type: hard_rule

@@ -27,7 +27,7 @@ extension EnvironmentValues {
 extension GameID {
     var world: KGWorld {
         switch self {
-        case .puzzle: .candy
+        case .findAPair: .candy
         }
     }
 }

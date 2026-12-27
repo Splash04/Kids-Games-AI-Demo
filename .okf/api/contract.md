@@ -46,7 +46,7 @@ running game.
 **PackManifest** (download response): `packId`, `version`, `expiresAt`, `assets[]` of
 `{id, url (signed, 10 min), sha256 (hex), sizeBytes, accessibilityLabel (map locale → string)}`. Every
 asset must carry an `accessibilityLabel` for every launch language (VoiceOver rule in
-[Puzzle](/features/puzzle.md)); the seed validator enforces it.
+[Find a Pair](/features/find-a-pair.md)); the seed validator enforces it.
 
 **VerifyRequest**: `{transaction}` where `transaction` is the StoreKit 2 JWS of the current subscription
 transaction; the mock verifier reads its payload (product id, expiry) without checking Apple's signature. Response `{entitlementToken, productIds[], expiresAt}`.

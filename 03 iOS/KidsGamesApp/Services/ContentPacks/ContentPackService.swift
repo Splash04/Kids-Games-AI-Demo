@@ -4,7 +4,7 @@
 //
 //  Main-actor `@Observable` facade coordinating `ContentPackStore`, SwiftData
 //  persistence (`InstalledContentPack`), local unlock rules, and subscription
-//  entitlement verification for Puzzle content packs (KG-121).
+//  entitlement verification for Find a Pair content packs (KG-121).
 //  Contract: .okf/api/ios-integration.md#content-packs-flow.
 //
 
@@ -151,14 +151,14 @@ final class ContentPackService {
         self.cache = InstalledContentPackCache(container: container)
         self.store = ContentPackStore(
             rootDirectory: resolvedRoot,
-            fetchCatalog: { await api.listPacks(game: .puzzle) },
+            fetchCatalog: { await api.listPacks(game: .find_a_pair) },
             fetchManifest: { packID, version, token in
                 await api.downloadPack(packId: packID, version: version, entitlementToken: token)
             },
             downloadAsset: downloadAsset
         )
         self.completedLevelsProvider = {
-            max(0, progress.progress(for: .puzzle).currentLevel - 1)
+            max(0, progress.progress(for: .findAPair).currentLevel - 1)
         }
         self.isSubscribedProvider = { subscription.isSubscriptionActive }
         self.transactionJWSProvider = { subscription.currentTransactionJWS() }
@@ -199,7 +199,7 @@ final class ContentPackService {
         ContentPackSummary.groupCatalog(catalog, at: now())
     }
 
-    var completedPuzzleLevels: Int {
+    var completedFindAPairLevels: Int {
         completedLevelsProvider()
     }
 
@@ -238,7 +238,7 @@ final class ContentPackService {
 
     func isUnlocked(_ pack: ContentPackSummary) -> Bool {
         if pack.isBundled { return true }
-        return pack.unlock.isSatisfied(completedLevels: completedPuzzleLevels)
+        return pack.unlock.isSatisfied(completedLevels: completedFindAPairLevels)
     }
 
     func enabledPackCount() -> Int {

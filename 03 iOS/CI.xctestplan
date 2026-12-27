@@ -23,6 +23,7 @@
         "ContentPacksSnapshotTests",
         "CrystalArtSnapshotTests",
         "GameMenuSnapshotTests",
+        "KG169SnapshotTests",
         "KGStyleSnapshotTests",
         "MicrophoneSettingSnapshotTests",
         "ParentInsightsSnapshotTests",

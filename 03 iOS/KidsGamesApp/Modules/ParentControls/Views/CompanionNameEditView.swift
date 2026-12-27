@@ -11,6 +11,7 @@ import SwiftUI
 struct CompanionNameEditView: View {
     @Environment(AppServices.self) private var services
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var selected: String
     @State private var customName = ""
 
@@ -21,7 +22,7 @@ struct CompanionNameEditView: View {
     var body: some View {
         List {
             Section {
-                ForEach(CompanionName.famous, id: \.self) { name in
+                ForEach(CompanionName.famous(in: locale), id: \.self) { name in
                     Button {
                         selected = name
                         customName = ""
@@ -72,6 +73,6 @@ struct CompanionNameEditView: View {
 }
 
 #Preview {
-    NavigationStack { CompanionNameEditView(currentName: "Бим") }
+    NavigationStack { CompanionNameEditView(currentName: "Buddy") }
         .environment(PreviewSupport.services())
 }

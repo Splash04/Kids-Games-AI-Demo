@@ -10,7 +10,7 @@ Deno.test("integration: submit insights idempotently and query cohort band", asy
     week,
     items: [
       { metric: "activeDays", bin: "3-4" },
-      { metric: "puzzleLevels", bin: "3-5" },
+      { metric: "findAPairLevels", bin: "3-5" },
     ],
     nonce,
   };

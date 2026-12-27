@@ -18,6 +18,9 @@ struct ParentControlsView: View {
     @State private var companionLog: CompanionLogFile?
     @State private var confirmingCompanionReset = false
     @State private var companionResetFailed = false
+    @State private var minutesUsedByGame: [GameID: Int] = [:]
+    @State private var limitsByGame: [GameID: Int] = [:]
+    @State private var enabledPackCount = 0
     /// The parent's yard choice once touched, stored when the parent area closes so the home screen
     /// never changes under this sheet (KG-095). Nil: untouched, nothing to store.
     @State private var pendingYardHome: Bool?
@@ -78,13 +81,25 @@ struct ParentControlsView: View {
 
                 companionSection
 
-                contentPacksSection
+                contentPacksSection(enabledCount: enabledPackCount)
 
                 parentInsightsSection
 
                 subscriptionSection
 
                 Section {
+                    NavigationLink {
+                        ChangePINView()
+                    } label: {
+                        Label {
+                            Text("parent.pin.change")
+                        } icon: {
+                            Image(systemName: "lock.rotation")
+                                .foregroundStyle(Color.kgPrimary)
+                        }
+                    }
+                    .accessibilityIdentifier("parent.pin.change")
+
                     NavigationLink {
                         FeedbackFormView()
                     } label: {
@@ -98,8 +113,11 @@ struct ParentControlsView: View {
                 }
 
                 #if DEBUG
-                paymentSimulationSection
+                debugSection
                 #endif
+            }
+            .onAppear {
+                loadSnapshot()
             }
             .navigationTitle(Text("parent.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -116,28 +134,6 @@ struct ParentControlsView: View {
             }
         }
     }
-
-    #if DEBUG
-    /// DEBUG only (KG-096): simulate the subscription on this device. Verbatim texts, so release builds
-    /// carry no debug strings in the catalog.
-    private var paymentSimulationSection: some View {
-        @Bindable var subscription = services.subscription
-        return Section {
-            Picker(selection: $subscription.simulation) {
-                Text(verbatim: "Как в магазине").tag(PaymentSimulation.real)
-                Text(verbatim: "Подписка активна").tag(PaymentSimulation.subscribed)
-                Text(verbatim: "Без подписки").tag(PaymentSimulation.free)
-            } label: {
-                Text(verbatim: "Оплата")
-            }
-            .accessibilityIdentifier("debug.paymentSimulation")
-        } header: {
-            Text(verbatim: "Отладка: оплата (только DEBUG)")
-        } footer: {
-            Text(verbatim: "Только в отладочной сборке. В App Store-версии этого нет.")
-        }
-    }
-    #endif
 
     private var companionSection: some View {
         Section("parent.companion") {
@@ -189,7 +185,6 @@ struct ParentControlsView: View {
         .alert(Text("parent.companion.reset.failed"), isPresented: $companionResetFailed) {
             Button("common.done", role: .cancel) {}
         }
-        .onAppear { companionLog = services.companionMemory.exportedLog().map { CompanionLogFile(data: $0) } }
     }
 
     /// Icon + text in both states, never colour alone.
@@ -218,8 +213,8 @@ struct ParentControlsView: View {
     }
 
     private func usageRow(for game: GameInfo) -> some View {
-        let used = services.timeLimits.minutesUsedToday(for: game.id)
-        let limit = services.timeLimits.settings(for: game.id)?.dailyLimitMinutes
+        let used = minutesUsedByGame[game.id] ?? 0
+        let limit = limitsByGame[game.id]
         let isFull = limit.map { used >= $0 } ?? false
 
         return HStack {
@@ -244,10 +239,13 @@ struct ParentControlsView: View {
     }
 
     private func limitPicker(for game: GameInfo) -> some View {
-        let current = services.timeLimits.settings(for: game.id)?.dailyLimitMinutes
+        let current = limitsByGame[game.id]
         return Picker(selection: Binding(
             get: { current },
-            set: { services.timeLimits.setDailyLimit(game.id, minutes: $0) }
+            set: { newValue in
+                limitsByGame[game.id] = newValue
+                services.timeLimits.setDailyLimit(game.id, minutes: newValue)
+            }
         )) {
             ForEach(Self.limitChoices, id: \.self) { choice in
                 if let choice {
@@ -285,6 +283,22 @@ struct ParentControlsView: View {
 }
 
 private extension ParentControlsView {
+    /// Reads all SwiftData-backed rows once per sheet presentation so scrolling never triggers fetches.
+    func loadSnapshot() {
+        var used: [GameID: Int] = [:]
+        var limits: [GameID: Int] = [:]
+        for game in GameCatalog.all {
+            used[game.id] = services.timeLimits.minutesUsedToday(for: game.id)
+            if let limit = services.timeLimits.settings(for: game.id)?.dailyLimitMinutes {
+                limits[game.id] = limit
+            }
+        }
+        minutesUsedByGame = used
+        limitsByGame = limits
+        enabledPackCount = services.contentPacks.enabledPackCount()
+        companionLog = services.companionMemory.exportedLog().map { CompanionLogFile(data: $0) }
+    }
+
     var updateNoticeSection: some View {
         Section {
             Label {

@@ -7,7 +7,7 @@
 import SwiftUI
 
 enum GameID: String, CaseIterable, Identifiable, Hashable {
-    case puzzle
+    case findAPair = "find_a_pair"
 
     var id: String { rawValue }
 }
@@ -26,7 +26,7 @@ struct GameInfo: Identifiable {
 
 enum GameCatalog {
     static let all: [GameInfo] = [
-        GameInfo(id: .puzzle, nameKey: "game.puzzle.name", icon: .system("puzzlepiece.fill"), tint: .kgPrimary, isFree: true)
+        GameInfo(id: .findAPair, nameKey: "game.findapair.name", icon: .system("rectangle.on.rectangle.angled"), tint: .kgPrimary, isFree: true)
     ]
 
     static func info(for id: GameID) -> GameInfo {

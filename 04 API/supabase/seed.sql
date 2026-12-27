@@ -7,7 +7,7 @@ values
   ('ios', 'minimum_supported_version', '"1.0.0"'::jsonb),
   ('ios', 'ttl_seconds', '3600'::jsonb),
   ('ios', 'features', '{"contentPacks": true, "parentInsights": true}'::jsonb),
-  ('ios', 'games', '{"puzzle": {"enabled": true}, "bubbleGarden": {"enabled": true}}'::jsonb)
+  ('ios', 'games', '{"find_a_pair": {"enabled": true}, "bubbleGarden": {"enabled": true}}'::jsonb)
 on conflict (platform, key) do update set
   value = excluded.value,
   updated_at = now();
@@ -15,9 +15,9 @@ on conflict (platform, key) do update set
 -- Content packs
 insert into public.content_packs (id, game, tier, unlock, product_ids, title, sort, published)
 values
-  ('starter', 'puzzle', 'free', '{"type": "none"}'::jsonb, null, '{"de": "Tiere (Starter)", "en": "Animals (Starter)", "es": "Animales (inicial)", "fr": "Animaux (début)", "pt": "Animais (inicial)", "ru": "Животные (базовый)"}'::jsonb, 1, true),
-  ('garden-friends', 'puzzle', 'free', '{"type": "levelsCompleted", "value": 5}'::jsonb, null, '{"de": "Gartenfreunde", "en": "Garden Friends", "es": "Amigos del jardín", "fr": "Amis du jardin", "pt": "Amigos do jardim", "ru": "Друзья сада"}'::jsonb, 2, true),
-  ('ocean-premium', 'puzzle', 'premium', '{"type": "none"}'::jsonb, array['kidsgames.premium.monthly', 'kidsgames.premium.yearly']::text[], '{"de": "Ozean", "en": "Ocean", "es": "Océano", "fr": "Océan", "pt": "Oceano", "ru": "Океан"}'::jsonb, 3, true)
+  ('starter', 'find_a_pair', 'free', '{"type": "none"}'::jsonb, null, '{"de": "Tiere (Starter)", "en": "Animals (Starter)", "es": "Animales (inicial)", "fr": "Animaux (début)", "pt": "Animais (inicial)", "ru": "Животные (базовый)"}'::jsonb, 1, true),
+  ('garden-friends', 'find_a_pair', 'free', '{"type": "levelsCompleted", "value": 5}'::jsonb, null, '{"de": "Gartenfreunde", "en": "Garden Friends", "es": "Amigos del jardín", "fr": "Amis du jardin", "pt": "Amigos do jardim", "ru": "Друзья сада"}'::jsonb, 2, true),
+  ('ocean-premium', 'find_a_pair', 'premium', '{"type": "none"}'::jsonb, array['kidsgames.premium.monthly', 'kidsgames.premium.yearly']::text[], '{"de": "Ozean", "en": "Ocean", "es": "Océano", "fr": "Océan", "pt": "Oceano", "ru": "Океан"}'::jsonb, 3, true)
 on conflict (id) do update set
   game = excluded.game,
   tier = excluded.tier,
@@ -65,7 +65,7 @@ on conflict (pack_id, version, asset_id) do update set
   size_bytes = excluded.size_bytes,
   accessibility_label = excluded.accessibility_label;
 
--- ~300 synthetic insight submissions for the current ISO week (150 activeDays + 150 puzzleLevels)
+-- ~300 synthetic insight submissions for the current ISO week (150 activeDays + 150 findAPairLevels)
 -- Deterministic UUIDs keep repeated resets reproducible.
 insert into public.insight_submissions (week, metric, bin, nonce, received_on)
 select
@@ -85,7 +85,7 @@ on conflict (nonce, metric) do nothing;
 insert into public.insight_submissions (week, metric, bin, nonce, received_on)
 select
   to_char(current_date, 'IYYY-"W"IW'),
-  'puzzleLevels',
+  'findAPairLevels',
   case
     when g <= 15 then '0'
     when g <= 45 then '1-2'
@@ -93,7 +93,7 @@ select
     when g <= 132 then '6-10'
     else '11+'
   end,
-  md5('kg-seed-puzzleLevels-' || g::text)::uuid,
+  md5('kg-seed-findAPairLevels-' || g::text)::uuid,
   current_date
 from generate_series(1, 150) as g
 on conflict (nonce, metric) do nothing;

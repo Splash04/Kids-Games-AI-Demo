@@ -31,7 +31,7 @@ export const DEFAULT_REMOTE_CONFIG: RemoteConfig = {
     parentInsights: true,
   },
   games: {
-    puzzle: { enabled: true },
+    find_a_pair: { enabled: true },
     bubbleGarden: { enabled: true },
   },
 };

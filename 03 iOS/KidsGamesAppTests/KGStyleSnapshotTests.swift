@@ -1,4 +1,4 @@
-// DEMO: simplified. Uses the demo game catalog (Puzzle) for the locked card snapshot state.
+// DEMO: simplified. Uses the demo game catalog (Find a Pair) for the locked card snapshot state.
 //
 //  KGStyleSnapshotTests.swift
 //  KidsGamesAppTests
@@ -43,16 +43,16 @@ struct KGStyleSnapshotTests {
                         Self.surface(.sky, layout, isPressed: false, isEnabled: false)
                     }
                     HStack(spacing: layout.spacing) {
-                        KGGameCard(title: "game.puzzle.name", world: GameID.puzzle.world, action: {}, art: {
-                            GameIconView(icon: .system("puzzlepiece.fill"), tint: GameID.puzzle.world.primary.deep, size: 56)
+                        KGGameCard(title: "game.findapair.name", world: GameID.findAPair.world, action: {}, art: {
+                            GameIconView(icon: .system("rectangle.on.rectangle.angled"), tint: GameID.findAPair.world.primary.deep, size: 56)
                         })
                         .frame(width: 200, height: 180)
-                        Self.card(.puzzle, layout, isLocked: true)
+                        Self.card(.findAPair, layout, isLocked: true)
                         VStack(spacing: layout.spacing) {
-                            KGStarMeter(earned: 2, total: 3, label: "puzzle.levelComplete")
+                            KGStarMeter(earned: 2, total: 3, label: "findapair.levelComplete")
                             KGGlassGroup {
                                 HStack(spacing: layout.spacing) {
-                                    KGStatPill(systemName: "star.fill", value: "12", label: "puzzle.levelComplete", tint: KGHue.sun.base)
+                                    KGStatPill(systemName: "star.fill", value: "12", label: "findapair.levelComplete", tint: KGHue.sun.base)
                                     KGIconButton(systemName: "gearshape.fill", label: "menu.settings") {}
                                 }
                             }
@@ -60,7 +60,7 @@ struct KGStyleSnapshotTests {
                                 .buttonStyle(.kgChunky)
                         }
                     }
-                    KGCelebrationCard(title: "puzzle.levelComplete", stars: (earned: 3, total: 3))
+                    KGCelebrationCard(title: "findapair.levelComplete", stars: (earned: 3, total: 3))
                 }
                 .padding(layout.margin)
             }

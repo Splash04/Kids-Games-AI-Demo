@@ -1,4 +1,4 @@
-// DEMO: simplified. Checks subscription state directly because only the free Puzzle game ships in the demo catalog.
+// DEMO: simplified. Checks subscription state directly because only the free Find a Pair game ships in the demo catalog.
 //
 //  SubscriptionServiceTests.swift
 //  KidsGamesAppTests
@@ -45,7 +45,7 @@ struct SubscriptionServiceTests {
         #expect(user.subscriptionStatus == .free)
         #expect(user.trialEndDate == nil, "the app grants no trial of its own")
         #expect(!service.isSubscriptionActive)
-        #expect(service.canAccessGame(.puzzle))
+        #expect(service.canAccessGame(.findAPair))
     }
 
     @Test func aVerifiedPurchaseUnlocksAndIsCached() async throws {

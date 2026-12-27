@@ -5,7 +5,7 @@
 //  Covers local unlock rules, SHA-256 verification, interrupted installs leaving no
 //  partial pack, backup exclusion, path validation, enable/disable toggles (starter
 //  protected when sole enabled pack), subscription JWS verification, seasonal free
-//  windows (KG-135), and localized VoiceOver labels for Puzzle content packs (KG-121).
+//  windows (KG-135), and localized VoiceOver labels for Find a Pair content packs (KG-121).
 //
 
 import Foundation
@@ -205,7 +205,7 @@ struct ContentPackStoreTests {
         let end = start.addingTimeInterval(3600)
         let schemaPack = Components.Schemas.PackSummary(
             id: "winter-pack",
-            game: .puzzle,
+            game: .find_a_pair,
             version: 1,
             title: .init(additionalProperties: ["en": "Winter", "ru": "Зима"]),
             tier: .premium,
@@ -397,13 +397,13 @@ struct ContentPackServiceTests {
     }
 
     @MainActor
-    @Test func puzzleTopsUpShortPackPoolsToMeetLevelPairCount() {
+    @Test func findAPairTopsUpShortPackPoolsToMeetLevelPairCount() {
         let smallPool = [
             TileSymbol(id: "custom:1", systemImage: "photo", tint: .teal, accessibilityName: "One"),
             TileSymbol(id: "custom:2", systemImage: "photo", tint: .teal, accessibilityName: "Two"),
             TileSymbol(id: "custom:3", systemImage: "photo", tint: .teal, accessibilityName: "Three")
         ]
-        let logic = PuzzleGameLogic()
+        let logic = FindAPairGameLogic()
         var rng = SeededGenerator(seed: 42)
         logic.startLevel(6, symbols: smallPool, using: &rng)
         #expect(logic.pairCount == 7)

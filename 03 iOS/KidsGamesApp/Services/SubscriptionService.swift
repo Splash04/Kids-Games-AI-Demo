@@ -4,7 +4,7 @@
 //
 //  Subscription and entitlement (KG-012): paid access comes only from verified StoreKit 2
 //  transactions, re-checked at launch and on every transaction update, with the last verified one
-//  cached in `SubscriptionInfo` for the grace rule in `EntitlementPolicy`. Puzzle and Jumping the
+//  cached in `SubscriptionInfo` for the grace rule in `EntitlementPolicy`. Find a Pair and Jumping the
 //  Skies are free (PD-01); the other games need the subscription. Apple's introductory offer is the
 //  only trial: the app grants no trial of its own. Contract: .okf/features/subscription.md.
 //
