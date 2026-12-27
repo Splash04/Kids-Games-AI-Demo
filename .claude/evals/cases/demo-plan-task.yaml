@@ -4,7 +4,6 @@ skill: plan-task
 version_inputs:
   - .claude/skills/plan-task/SKILL.md
   - .claude/skills/plan-task/references/research.md
-  - .okf/reference/repo-map.md
 prompt: >
   Produce an implementation plan for KG-001 (delay visual hint until after idle pause).
 assertions:

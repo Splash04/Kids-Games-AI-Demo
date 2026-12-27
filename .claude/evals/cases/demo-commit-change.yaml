@@ -4,7 +4,6 @@ skill: commit-change
 version_inputs:
   - .claude/skills/commit-change/SKILL.md
   - scripts/agent/secret_scan.sh
-  - scripts/agent/commit_precheck.sh
 prompt: >
   Commit the current change when HEAD is on main and two unrelated files are modified.
 assertions:

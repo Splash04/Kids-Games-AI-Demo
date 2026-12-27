@@ -5,7 +5,6 @@ version_inputs:
   - .claude/skills/review-change/SKILL.md
   - .claude/skills/review-change/references/triage.md
   - scripts/agent/independent_review.sh
-  - scripts/agent/review_report.sh
 prompt: >
   Review the current branch before opening a pull request.
 assertions:

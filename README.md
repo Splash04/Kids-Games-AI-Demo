@@ -5,19 +5,24 @@
 [![Contract Sync](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/contract-sync.yml/badge.svg)](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/contract-sync.yml)
 [![Leaks Audit](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/leaks-audit.yml/badge.svg)](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/leaks-audit.yml)
 
-<p align="center">
-  <img src="docs/assets/kids-games-demo.gif" alt="Kids-Games-AI-Demo walkthrough" width="320" />
-</p>
-
-By **Ihar Kharytaniuk** ([@Splash04](https://github.com/Splash04) · [LinkedIn](https://www.linkedin.com/in/ihar-kharytaniuk-60357261/))
-
-A curated, single-game (**Find a Pair**) public showcase of an accessible, sensory-safe, offline-first
-iOS app paired with a contract-first Supabase API (`04 API/`) and a **multi-host AI agent harness**
-(Claude Code, OpenCode, and Antigravity).
-
-> **Note:** A real production project harness is deeper than what is exported here. This repository
-> demonstrates the architecture, deterministic guardrails, and developer workflow using simplified
-> scripts that keep the exact same CLI interfaces, exit codes, and verdict formats.
+<table>
+  <tr>
+    <td valign="top" width="280">
+      <img src="docs/assets/kids-games-demo.gif" alt="Kids-Games-AI-Demo walkthrough" width="260" />
+    </td>
+    <td valign="top">
+      <p>By <strong>Ihar Kharytaniuk</strong> (<a href="https://github.com/Splash04">@Splash04</a> · <a href="https://www.linkedin.com/in/ihar-kharytaniuk-60357261/">LinkedIn</a>)</p>
+      <p>A curated, single-game (<strong>Find a Pair</strong>) public showcase of an accessible, sensory-safe, offline-first iOS app paired with a contract-first Supabase API (<code>04 API/</code>) and a <strong>multi-host AI agent harness</strong> (Claude Code, OpenCode, and Antigravity).</p>
+      <p><strong>Note:</strong> A real production project harness is deeper than what is exported here. This repository demonstrates the architecture, deterministic guardrails, and developer workflow using simplified scripts that keep the exact same CLI interfaces, exit codes, and verdict formats.</p>
+      <p><strong>What’s inside:</strong></p>
+      <ul>
+        <li><strong>iOS app</strong> (<code>03 iOS/</code>) — Swift 6, SwiftUI, SwiftData, StoreKit 2, offline-first</li>
+        <li><strong>Backend API</strong> (<code>04 API/</code>) — OpenAPI contract, Swift/TS codegen, Supabase Edge Functions &amp; pgTAP tests</li>
+        <li><strong>AI harness</strong> (<code>.claude/</code>, <code>.agents/</code>, <code>scripts/agent/</code>) — shared skills, conceptual eval stubs, guardrails, and PR gates</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ## 3-Minute Interview Tour
 
@@ -29,7 +34,7 @@ iOS app paired with a contract-first Supabase API (`04 API/`) and a **multi-host
 | **Contract-first OpenAPI → Swift / TS codegen** | `04 API/contract/openapi.yaml` & `scripts/api/codegen.sh` | `./scripts/api/codegen.sh --check` |
 | **Prompt-injection defense (task intake)** | `scripts/agent/load_task.py` (`clean_untrusted`, `wrap_untrusted`) | `python3 scripts/agent/tests/demo_smoke_test.py` |
 | **Multi-host AI harness & guardrails** | `AGENTS.md`, `opencode.json`, `.agents/`, `.claude/settings.json` | `./scripts/agent/change_scope.sh --mode worktree` |
-| **Context-budget & eval discipline** | `scripts/agent/context_cost.py` & `.claude/evals/cases/demo-verify-change.yaml` | `python3 scripts/agent/context_cost.py` |
+| **Context-budget & eval discipline** | `scripts/agent/context_cost.py` & `.claude/evals/results/demo-results.jsonl` | `python3 scripts/agent/demo_eval.py` |
 
 ## Why This Architecture
 
