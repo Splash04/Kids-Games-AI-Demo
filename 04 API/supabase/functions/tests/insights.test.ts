@@ -71,7 +71,7 @@ Deno.test("insights: submit writes contract columns only and is idempotent on no
     week: "2026-W51",
     items: [
       { metric: "activeDays", bin: "3-4" },
-      { metric: "puzzleLevels", bin: "3-5" },
+      { metric: "findAPairLevels", bin: "3-5" },
     ],
     nonce: NONCE,
   };
@@ -283,7 +283,7 @@ Deno.test("insights: GET /band returns rounded band and rejects invalid/out-of-w
 
   const badBin = await handleInsights(
     new Request(
-      "http://localhost/functions/v1/insights/band?metric=puzzleLevels&week=2026-W52&bin=5-7",
+      "http://localhost/functions/v1/insights/band?metric=findAPairLevels&week=2026-W52&bin=5-7",
     ),
     store.deps,
   );

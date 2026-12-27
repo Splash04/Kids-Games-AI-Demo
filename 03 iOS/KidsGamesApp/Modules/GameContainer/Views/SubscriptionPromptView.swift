@@ -33,7 +33,6 @@ struct SubscriptionPromptView: View {
             }
         }
         .presentationDetents([.medium, .large])
-        .background(Color.kgBackground)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("subscription.prompt")
     }

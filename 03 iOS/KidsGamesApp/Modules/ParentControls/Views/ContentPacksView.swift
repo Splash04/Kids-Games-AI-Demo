@@ -2,7 +2,7 @@
 //  ContentPacksView.swift
 //  KidsGamesApp
 //
-//  Parent-only Puzzle content pack catalog (KG-121). Reached only through
+//  Parent-only Find a Pair content pack catalog (KG-121). Reached only through
 //  ParentControlsView (behind PINGateView). Premium packs reuse the existing
 //  gated SubscriptionPromptView paywall; no per-pack purchases exist (PD-03).
 //
@@ -103,7 +103,7 @@ struct ContentPacksView: View {
             .accessibilityIdentifier("parent.pack.\(pack.id).subscribe")
         } else if !services.contentPacks.isUnlocked(pack) {
             if let required = pack.unlock.requiredLevels {
-                Text("parent.packs.progress \(services.contentPacks.completedPuzzleLevels) \(required)")
+                Text("parent.packs.progress \(services.contentPacks.completedFindAPairLevels) \(required)")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(Color.kgText.opacity(0.75))
                     .accessibilityIdentifier("parent.pack.\(pack.id).locked")

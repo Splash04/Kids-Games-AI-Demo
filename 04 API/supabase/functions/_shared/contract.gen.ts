@@ -202,7 +202,7 @@ export interface components {
         /** @description ISO 8601 week identifier (YYYY-Www) */
         IsoWeek: string;
         /** @enum {string} */
-        GameId: "puzzle";
+        GameId: "find_a_pair";
         PackId: string;
         /** @description Map of BCP 47 language code to localized text */
         LocalizedText: {
@@ -311,7 +311,7 @@ export interface components {
             expiresAt: string;
         };
         /** @enum {string} */
-        InsightMetric: "activeDays" | "puzzleLevels";
+        InsightMetric: "activeDays" | "findAPairLevels";
         ActiveDaysInsightItem: {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -321,16 +321,16 @@ export interface components {
             /** @enum {string} */
             bin: "0" | "1-2" | "3-4" | "5-7";
         };
-        PuzzleLevelsInsightItem: {
+        FindAPairLevelsInsightItem: {
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
-            metric: "puzzleLevels";
+            metric: "findAPairLevels";
             /** @enum {string} */
             bin: "0" | "1-2" | "3-5" | "6-10" | "11+";
         };
-        InsightItem: components["schemas"]["ActiveDaysInsightItem"] | components["schemas"]["PuzzleLevelsInsightItem"];
+        InsightItem: components["schemas"]["ActiveDaysInsightItem"] | components["schemas"]["FindAPairLevelsInsightItem"];
         InsightsSubmission: {
             week: components["schemas"]["IsoWeek"];
             items: components["schemas"]["InsightItem"][];
@@ -495,7 +495,7 @@ export interface operations {
             query: {
                 /**
                  * @description Game identifier
-                 * @example puzzle
+                 * @example find_a_pair
                  */
                 game: components["schemas"]["GameId"];
             };

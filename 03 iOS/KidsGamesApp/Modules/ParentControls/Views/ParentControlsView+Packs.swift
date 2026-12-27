@@ -2,14 +2,14 @@
 //  ParentControlsView+Packs.swift
 //  KidsGamesApp
 //
-//  Entry link in ParentControlsView for Puzzle content packs (KG-121).
+//  Entry link in ParentControlsView for Find a Pair content packs (KG-121).
 //  Already behind PINGateView; no pack UI appears in child-facing screens.
 //
 
 import SwiftUI
 
 extension ParentControlsView {
-    var contentPacksSection: some View {
+    func contentPacksSection(enabledCount: Int) -> some View {
         Section("parent.packs.title") {
             NavigationLink {
                 ContentPacksView(onOpenPaywall: onOpenPaywall)
@@ -17,7 +17,7 @@ extension ParentControlsView {
                 HStack {
                     Label("parent.packs.manage", systemImage: "square.grid.2x2.fill")
                     Spacer()
-                    Text("\(services.contentPacks.enabledPackCount())")
+                    Text("\(enabledCount)")
                         .foregroundStyle(Color.kgText.opacity(0.7))
                 }
             }

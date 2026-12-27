@@ -17,9 +17,9 @@ final class GameSmokeTests: XCTestCase {
         app.launch()
     }
 
-    @MainActor func testPuzzleMenuTileOpensAndReturns() throws {
-        let tile = app.buttons["menu.tile.puzzle"]
-        XCTAssertTrue(tile.waitForExistence(timeout: 15), "Puzzle menu tile should appear")
+    @MainActor func testFindAPairMenuTileOpensAndReturns() throws {
+        let tile = app.buttons["menu.tile.find_a_pair"]
+        XCTAssertTrue(tile.waitForExistence(timeout: 15), "Find a Pair menu tile should appear")
         tile.tap()
         let back = app.buttons["game.back"]
         XCTAssertTrue(back.waitForExistence(timeout: 15), "Game back button should appear")

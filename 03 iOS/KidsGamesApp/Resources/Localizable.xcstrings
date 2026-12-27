@@ -827,6 +827,7 @@
       }
     },
     "feedback.thanks": {
+      "extractionState": "stale",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -1026,6 +1027,286 @@
         }
       }
     },
+    "findapair.hint": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finde zwei passende Karten!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find two matching cards!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Encuentra dos cartas iguales!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouve deux cartes identiques !"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontre duas cartas iguais!"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найди две одинаковые карточки!"
+          }
+        }
+      }
+    },
+    "findapair.level %lld": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivel %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau %lld"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nível %lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уровень %lld"
+          }
+        }
+      }
+    },
+    "findapair.levelComplete": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Super gemacht!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Great job!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Muy bien!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bravo !"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muito bem!"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Молодец!"
+          }
+        }
+      }
+    },
+    "findapair.tile.faceDown": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verdeckt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face down"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Boca abajo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face cachée"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virada para baixo"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рубашкой вверх"
+          }
+        }
+      }
+    },
+    "findapair.tile.flipped": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufgedeckt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flipped"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volteada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retournée"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virada"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыто"
+          }
+        }
+      }
+    },
+    "findapair.tile.matched": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matched"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emparejada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assortie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combinada"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пара найдена"
+          }
+        }
+      }
+    },
+    "game.findapair.name": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paare finden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find a Pair"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encuentra la pareja"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouve la paire"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontre o par"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Найди пару"
+          }
+        }
+      }
+    },
     "game.locked": {
       "localizations": {
         "de": {
@@ -1062,46 +1343,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Закрыто"
-          }
-        }
-      }
-    },
-    "game.puzzle.name": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puzzle"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puzzle"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puzle"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Puzzle"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quebra-cabeça"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Найди пару"
           }
         }
       }
@@ -1382,6 +1623,539 @@
           "stringUnit": {
             "state": "translated",
             "value": "Готово"
+          }
+        }
+      }
+    },
+    "name.famous.balto": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balto"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balto"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balto"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Балто"
+          }
+        }
+      }
+    },
+    "name.famous.barbos": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruno"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cooper"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruno"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filou"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Totó"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Барбос"
+          }
+        }
+      }
+    },
+    "name.famous.beethoven": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beethoven"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beethoven"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beethoven"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beethoven"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beethoven"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бетховен"
+          }
+        }
+      }
+    },
+    "name.famous.belka": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bella"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bella"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bella"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Белка"
+          }
+        }
+      }
+    },
+    "name.famous.bim": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bello"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buddy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toby"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milou"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bob"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Бим"
+          }
+        }
+      }
+    },
+    "name.famous.hachiko": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hachiko"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hachiko"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hachiko"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hachiko"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hachiko"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хатико"
+          }
+        }
+      }
+    },
+    "name.famous.kashtanka": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milo"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pipoca"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Каштанка"
+          }
+        }
+      }
+    },
+    "name.famous.lassie": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lassie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lassie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lassie"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lassie"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lassie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лесси"
+          }
+        }
+      }
+    },
+    "name.famous.lucky": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucky"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucky"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucky"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucky"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lucky"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лаки"
+          }
+        }
+      }
+    },
+    "name.famous.mukhtar": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammy"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charlie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rocco"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rocky"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thor"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мухтар"
+          }
+        }
+      }
+    },
+    "name.famous.rex": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rex"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rex"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rex"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rex"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rex"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рекс"
+          }
+        }
+      }
+    },
+    "name.famous.sharik": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Balu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Max"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шарик"
+          }
+        }
+      }
+    },
+    "name.famous.strelka": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daisy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bella"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luna"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Стрелка"
           }
         }
       }
@@ -2307,6 +3081,7 @@
       }
     },
     "parent.insights.band.activeDays.consistent": {
+      "extractionState": "stale",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -2347,6 +3122,7 @@
       }
     },
     "parent.insights.band.activeDays.typical": {
+      "extractionState": "stale",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -2386,58 +3162,19 @@
         }
       }
     },
-    "parent.insights.band.notEnoughData": {
+    "parent.insights.band.findAPairLevels.steady": {
+      "extractionState": "stale",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noch haben nicht genug Familien Daten geteilt."
+            "value": "Stetiger Fortschritt bei den Paaren im Vergleich zu anderen Familien."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Not enough families have shared yet to show a gentle comparison."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aún no hay suficientes familias para mostrar una comparación."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas encore assez de familles pour afficher une comparaison."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ainda não há famílias suficientes para mostrar uma comparação."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пока ещё недостаточно данных от других семей для мягкого сравнения."
-          }
-        }
-      }
-    },
-    "parent.insights.band.puzzleLevels.steady": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stetiger Fortschritt bei den Puzzles im Vergleich zu anderen Familien."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Steady puzzle progress compared with other families."
+            "value": "Steady Find a Pair progress compared with other families."
           }
         },
         "es": {
@@ -2449,13 +3186,13 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Progression régulière aux puzzles par rapport aux autres familles."
+            "value": "Progression régulière aux paires par rapport aux autres familles."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Progresso constante nos quebra-cabeças em comparação com outras famílias."
+            "value": "Progresso constante nos pares em comparação com outras famílias."
           }
         },
         "ru": {
@@ -2466,7 +3203,8 @@
         }
       }
     },
-    "parent.insights.band.puzzleLevels.typical": {
+    "parent.insights.band.findAPairLevels.typical": {
+      "extractionState": "stale",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -2506,36 +3244,77 @@
         }
       }
     },
-    "parent.insights.explanation": {
+    "parent.insights.band.notEnoughData": {
+      "extractionState": "stale",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Standardmäßig aus. Wenn aktiviert, sendet die App einmal pro Woche nur zwei grobe Bereiche für die vorherige ISO-Woche (aktive Tage und abgeschlossene Puzzle-Stufen) sowie eine zufällige Wiederholungs-ID. Keine Namen, Kinderdaten, Geräte-IDs oder Verläufe."
+            "value": "Noch haben nicht genug Familien Daten geteilt."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Off by default. When enabled, once a week the app sends only two coarse ranges for the previous ISO week (active days: 0, 1–2, 3–4, or 5–7; completed Puzzle levels: 0, 1–2, 3–5, 6–10, or 11+) plus a random retry ID. No names, child data, device IDs, or history are stored or sent. Turning this off clears the local queue."
+            "value": "Not enough families have shared yet to show a gentle comparison."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desactivado por defecto. Al activarlo, la app envía una vez por semana solo dos rangos amplios de la semana ISO anterior (días activos y niveles de puzle completados) y un ID aleatorio para reintentos. Sin nombres, datos del menor, ID del dispositivo ni historial."
+            "value": "Aún no hay suficientes familias para mostrar una comparación."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Désactivé par défaut. Une fois activé, l'app envoie une fois par semaine uniquement deux tranches globales pour la semaine ISO précédente (jours actifs et niveaux de puzzle terminés) et un identifiant aléatoire de nouvelle tentative. Aucun nom, donnée d'enfant, identifiant d'appareil ni historique."
+            "value": "Pas encore assez de familles pour afficher une comparaison."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desativado por padrão. Quando ativado, o app envia uma vez por semana apenas duas faixas amplas da semana ISO anterior (dias ativos e níveis de quebra-cabeça concluídos) e um ID aleatório para novas tentativas. Sem nomes, dados da criança, IDs do dispositivo ou histórico."
+            "value": "Ainda não há famílias suficientes para mostrar uma comparação."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока ещё недостаточно данных от других семей для мягкого сравнения."
+          }
+        }
+      }
+    },
+    "parent.insights.explanation": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardmäßig aus. Wenn aktiviert, sendet die App einmal pro Woche nur zwei grobe Bereiche für die vorherige ISO-Woche (aktive Tage und abgeschlossene Paar-Stufen) sowie eine zufällige Wiederholungs-ID. Keine Namen, Kinderdaten, Geräte-IDs oder Verläufe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off by default. When enabled, once a week the app sends only two coarse ranges for the previous ISO week (active days: 0, 1–2, 3–4, or 5–7; completed Find a Pair levels: 0, 1–2, 3–5, 6–10, or 11+) plus a random retry ID. No names, child data, device IDs, or history are stored or sent. Turning this off clears the local queue."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivado por defecto. Al activarlo, la app envía una vez por semana solo dos rangos amplios de la semana ISO anterior (días activos y niveles de parejas completados) y un ID aleatorio para reintentos. Sin nombres, datos del menor, ID del dispositivo ni historial."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Désactivé par défaut. Une fois activé, l'app envoie une fois par semaine uniquement deux tranches globales pour la semaine ISO précédente (jours actifs et niveaux de paires terminés) et un identifiant aléatoire de nouvelle tentative. Aucun nom, donnée d'enfant, identifiant d'appareil ni historique."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativado por padrão. Quando ativado, o app envia uma vez por semana apenas duas faixas amplas da semana ISO anterior (dias ativos e níveis de pares concluídos) e um ID aleatório para novas tentativas. Sem nomes, dados da criança, IDs do dispositivo ou histórico."
           }
         },
         "ru": {
@@ -2666,36 +3445,36 @@
         }
       }
     },
-    "parent.insights.metric.puzzleLevels": {
+    "parent.insights.metric.findAPairLevels": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puzzle-Stufen"
+            "value": "Paar-Stufen"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puzzle levels"
+            "value": "Find a Pair levels"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niveles de puzle"
+            "value": "Niveles de parejas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niveaux de puzzle"
+            "value": "Niveaux de paires"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Níveis de quebra-cabeça"
+            "value": "Níveis de pares"
           }
         },
         "ru": {
@@ -3631,31 +4410,31 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puzzle-Pakete"
+            "value": "Paar-Pakete"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Puzzle packs"
+            "value": "Find a Pair packs"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paquetes de puzles"
+            "value": "Paquetes de parejas"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Packs de puzzles"
+            "value": "Packs de paires"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pacotes de quebra-cabeça"
+            "value": "Pacotes de pares"
           }
         },
         "ru": {
@@ -3862,6 +4641,47 @@
           "stringUnit": {
             "state": "translated",
             "value": "Наборы картинок"
+          }
+        }
+      }
+    },
+    "parent.pin.change": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PIN ändern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change PIN"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambiar PIN"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier le code PIN"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alterar PIN"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изменить ПИН-код"
           }
         }
       }
@@ -4904,246 +5724,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Слова звучат вслух, по слогам."
-          }
-        }
-      }
-    },
-    "puzzle.hint": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Finde zwei passende Karten!"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find two matching cards!"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¡Encuentra dos cartas iguales!"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trouve deux cartes identiques !"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Encontre duas cartas iguais!"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Найди две одинаковые карточки!"
-          }
-        }
-      }
-    },
-    "puzzle.level %lld": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %lld"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level %lld"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nivel %lld"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niveau %lld"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nível %lld"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Уровень %lld"
-          }
-        }
-      }
-    },
-    "puzzle.levelComplete": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Super gemacht!"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Great job!"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¡Muy bien!"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bravo !"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Muito bem!"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Молодец!"
-          }
-        }
-      }
-    },
-    "puzzle.tile.faceDown": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verdeckt"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face down"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Boca abajo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face cachée"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Virada para baixo"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Рубашкой вверх"
-          }
-        }
-      }
-    },
-    "puzzle.tile.flipped": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aufgedeckt"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Flipped"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volteada"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retournée"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Virada"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Открыто"
-          }
-        }
-      }
-    },
-    "puzzle.tile.matched": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gefunden"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Matched"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Emparejada"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Assortie"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Combinada"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пара найдена"
           }
         }
       }

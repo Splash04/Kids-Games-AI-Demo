@@ -23,8 +23,26 @@ struct PINGateView<Content: View>: View {
     }
 }
 
+/// Pushed from Parent Controls (already behind `PINGateView`) to set a new PIN directly.
+struct ChangePINView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        PINAuthView(startsInCreateMode: true) { dismiss() }
+            .navigationTitle(Text("parent.pin.change"))
+            .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
 struct PINAuthView: View {
+    let startsInCreateMode: Bool
     let onSuccess: () -> Void
+
+    init(startsInCreateMode: Bool = false, onSuccess: @escaping () -> Void) {
+        self.startsInCreateMode = startsInCreateMode
+        self.onSuccess = onSuccess
+        _mode = State(initialValue: startsInCreateMode ? .create : (PINStore.isPINSet ? .enter : .adultCheck(forReset: false)))
+    }
 
     private enum Mode {
         /// The adult check before the first PIN, or before a reset of a forgotten one.
@@ -38,7 +56,8 @@ struct PINAuthView: View {
     private static let maxAttempts = 5
     private static let lockoutSeconds: TimeInterval = 60
 
-    @State private var mode: Mode = PINStore.isPINSet ? .enter : .adultCheck(forReset: false)
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var mode: Mode
     @State private var input = ""
     @State private var failedAttempts = 0
     @State private var lockedUntil: Date?
@@ -55,13 +74,25 @@ struct PINAuthView: View {
                 AdultCheckView(
                     forReset: forReset,
                     onPassed: { checkPassed(forReset: forReset) },
-                    onCancel: { mode = .enter })
+                    onCancel: { transition(to: .enter) })
+                .transition(stepTransition)
             } else {
                 pinEntry
+                    .transition(stepTransition)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.kgBackground.ignoresSafeArea())
+        .background {
+            if case .adultCheck = mode, !UITestingLaunch.current.isActive {
+                ZStack {
+                    Color.kgBackground.ignoresSafeArea()
+                    KGBackdrop().opacity(0.65)
+                }
+                .allowsHitTesting(false)
+            } else {
+                Color.kgBackground.ignoresSafeArea()
+            }
+        }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("pin.sheet")
     }
@@ -96,7 +127,7 @@ struct PINAuthView: View {
                 Button("parent.pin.forgot") {
                     input = ""
                     showError = false
-                    mode = .adultCheck(forReset: true)
+                    transition(to: .adultCheck(forReset: true))
                 }
                 .font(.body.weight(.semibold))
                 .foregroundStyle(Color.kgText)
@@ -118,6 +149,26 @@ struct PINAuthView: View {
         }
     }
 
+    private var stepTransition: AnyTransition {
+        if reduceMotion || UITestingLaunch.current.isActive {
+            return .identity
+        }
+        return .asymmetric(
+            insertion: .opacity.combined(with: .scale(scale: 0.96)).combined(with: .offset(y: 12)),
+            removal: .opacity.combined(with: .scale(scale: 0.98))
+        )
+    }
+
+    private func transition(to next: Mode) {
+        if reduceMotion || UITestingLaunch.current.isActive {
+            mode = next
+        } else {
+            withAnimation(.spring(duration: 0.35, bounce: 0.15)) {
+                mode = next
+            }
+        }
+    }
+
     /// The adult passed: a reset forgets only the PIN (KG-094), then a new one is created.
     private func checkPassed(forReset: Bool) {
         if forReset { PINStore.reset() }
@@ -125,7 +176,7 @@ struct PINAuthView: View {
         lockedUntil = nil
         showError = false
         input = ""
-        mode = .create
+        transition(to: .create)
     }
 
     private var dots: some View {

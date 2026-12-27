@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="KG-LS-VC">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="KG-LS-Scene">
+            <objects>
+                <viewController id="KG-LS-VC" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="KG-LS-View">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" image="LaunchGradient" translatesAutoresizingMaskIntoConstraints="NO" id="KG-LS-Img">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" red="0.75150000000000006" green="0.92410000000000003" blue="0.84989999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="KG-LS-Img" firstAttribute="top" secondItem="KG-LS-View" secondAttribute="top" id="c-top"/>
+                            <constraint firstItem="KG-LS-Img" firstAttribute="bottom" secondItem="KG-LS-View" secondAttribute="bottom" id="c-bottom"/>
+                            <constraint firstItem="KG-LS-Img" firstAttribute="leading" secondItem="KG-LS-View" secondAttribute="leading" id="c-leading"/>
+                            <constraint firstItem="KG-LS-Img" firstAttribute="trailing" secondItem="KG-LS-View" secondAttribute="trailing" id="c-trailing"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="KG-LS-FR" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="53" y="375"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="LaunchGradient" width="16" height="512"/>
+    </resources>
+</document>

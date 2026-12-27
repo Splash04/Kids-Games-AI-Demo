@@ -5,7 +5,7 @@ select plan(12);
 -- 1. anon and authenticated cannot execute either RPC
 set local role anon;
 select throws_ok(
-  $$select * from public.list_published_packs('puzzle')$$,
+  $$select * from public.list_published_packs('find_a_pair')$$,
   '42501',
   null,
   'anon cannot execute list_published_packs'
@@ -20,7 +20,7 @@ reset role;
 
 set local role authenticated;
 select throws_ok(
-  $$select * from public.list_published_packs('puzzle')$$,
+  $$select * from public.list_published_packs('find_a_pair')$$,
   '42501',
   null,
   'authenticated cannot execute list_published_packs'
@@ -41,24 +41,24 @@ insert into public.pack_assets (pack_id, version, asset_id, storage_path, sha256
 values ('starter', 2, 'old-bear', 'starter/2/old-bear.png', repeat('b', 64), 99999, '{"en":"Old"}'::jsonb);
 
 insert into public.content_packs (id, game, tier, unlock, title, sort, published)
-values ('hidden-pack', 'puzzle', 'free', '{"type":"none"}'::jsonb, '{"en":"Hidden"}'::jsonb, 99, false);
+values ('hidden-pack', 'find_a_pair', 'free', '{"type":"none"}'::jsonb, '{"en":"Hidden"}'::jsonb, 99, false);
 
 insert into public.pack_versions (pack_id, version, is_current)
 values ('hidden-pack', 1, true);
 
 set local role service_role;
 select is(
-  (select count(*)::int from public.list_published_packs('puzzle')),
+  (select count(*)::int from public.list_published_packs('find_a_pair')),
   3,
   'list_published_packs returns only published packs'
 );
 select results_eq(
-  $$select current_version, asset_count from public.list_published_packs('puzzle') where id = 'starter'$$,
+  $$select current_version, asset_count from public.list_published_packs('find_a_pair') where id = 'starter'$$,
   $$values (1::int, 4::bigint)$$,
   'list_published_packs counts only current version assets for starter'
 );
 select is(
-  (select size_bytes from public.list_published_packs('puzzle') where id = 'starter'),
+  (select size_bytes from public.list_published_packs('find_a_pair') where id = 'starter'),
   (select sum(size_bytes)::bigint from public.pack_assets where pack_id = 'starter' and version = 1),
   'list_published_packs sums only current version size_bytes for starter'
 );

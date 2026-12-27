@@ -43,10 +43,10 @@ select results_eq(
   'activeDays lowest bin share = 0.90'
 );
 
--- 3. Insert a deterministic 8-row cohort for puzzleLevels in 2025-W11:
+-- 3. Insert a deterministic 8-row cohort for findAPairLevels in 2025-W11:
 --    '0': 1, '1-2': 1, '3-5': 2, '6-10': 2, '11+': 2  (total = 8)
 insert into public.insight_submissions (week, metric, bin, nonce)
-select '2025-W11', 'puzzleLevels',
+select '2025-W11', 'findAPairLevels',
   case
     when g = 1 then '0'
     when g = 2 then '1-2'
@@ -59,16 +59,16 @@ from generate_series(1, 8) as g;
 
 -- bin '6-10': (2 strictly higher + 0.5 * 2) / 8 = 0.375
 select results_eq(
-  $$select cohort_size, round(upper_share::numeric, 4) from public.insight_band('puzzleLevels', '2025-W11', '6-10')$$,
+  $$select cohort_size, round(upper_share::numeric, 4) from public.insight_band('findAPairLevels', '2025-W11', '6-10')$$,
   $$values (8::bigint, 0.3750::numeric)$$,
-  'puzzleLevels bin 6-10 share = 0.375'
+  'findAPairLevels bin 6-10 share = 0.375'
 );
 
 -- bin '11+': (0 strictly higher + 0.5 * 2) / 8 = 0.125
 select results_eq(
-  $$select cohort_size, round(upper_share::numeric, 4) from public.insight_band('puzzleLevels', '2025-W11', '11+')$$,
+  $$select cohort_size, round(upper_share::numeric, 4) from public.insight_band('findAPairLevels', '2025-W11', '11+')$$,
   $$values (8::bigint, 0.1250::numeric)$$,
-  'puzzleLevels bin 11+ share = 0.125'
+  'findAPairLevels bin 11+ share = 0.125'
 );
 
 -- 4. Reject unknown metric / invalid bin for metric

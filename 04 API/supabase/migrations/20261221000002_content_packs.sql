@@ -14,7 +14,7 @@ create table public.content_packs (
     id ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$' and length(id) between 1 and 64
   ),
   constraint content_packs_game_check check (
-    game in ('puzzle')
+    game in ('find_a_pair')
   ),
   constraint content_packs_tier_check check (
     tier in ('free', 'premium')

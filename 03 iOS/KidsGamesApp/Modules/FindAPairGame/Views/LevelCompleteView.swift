@@ -14,7 +14,7 @@ struct LevelCompleteView: View {
             Image(systemName: "star.fill")
                 .font(.system(size: 64))
                 .foregroundStyle(Color.kgAccent)
-            Text("puzzle.levelComplete")
+            Text("findapair.levelComplete")
                 .font(.largeTitle.weight(.semibold))
                 .foregroundStyle(Color.kgText)
         }

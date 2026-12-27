@@ -2,7 +2,7 @@
 //  ContentPackModels.swift
 //  KidsGamesApp
 //
-//  Value types for Puzzle content packs: bundled starter pack, catalog entries,
+//  Value types for Find a Pair content packs: bundled starter pack, catalog entries,
 //  verified installed asset records, and local unlock evaluation (KG-121).
 //  Contract: .okf/api/ios-integration.md#content-packs-flow.
 //
@@ -70,7 +70,7 @@ nonisolated struct ContentPackSummary: Codable, Sendable, Equatable, Identifiabl
 
     init(
         id: String,
-        game: String = "puzzle",
+        game: String = "find_a_pair",
         version: Int,
         title: [String: String],
         tier: PackTier,
@@ -160,7 +160,7 @@ nonisolated struct ContentPackSummary: Codable, Sendable, Equatable, Identifiabl
     /// Bundled offline starter pack representing the existing `TileSymbol.all` set without changing gameplay.
     static let starter = ContentPackSummary(
         id: starterID,
-        game: "puzzle",
+        game: "find_a_pair",
         version: 1,
         title: [
             "ru": "Базовый набор",

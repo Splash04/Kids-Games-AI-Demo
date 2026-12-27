@@ -51,7 +51,7 @@ Deno.test("feedback: submit requires consent, is idempotent on feedbackId, and l
   const payload = {
     feedbackId: FEEDBACK_ID,
     feedbackType: "bug_report",
-    title: "Audio stutter in Puzzle",
+    title: "Audio stutter in Find a Pair",
     message: "Short pause when placing a tile.",
     consent: true,
     appVersion: "1.0.0",
@@ -87,7 +87,10 @@ Deno.test("feedback: submit requires consent, is idempotent on feedbackId, and l
   );
   assertEquals(retry.status, 202);
   assertEquals(store.rows.size, 1);
-  assertEquals(store.rows.get(FEEDBACK_ID)?.title, "Audio stutter in Puzzle");
+  assertEquals(
+    store.rows.get(FEEDBACK_ID)?.title,
+    "Audio stutter in Find a Pair",
+  );
 
   // Privacy-safe access logs: never emit feedbackId, title, message, or versions.
   assertEquals(store.logs.some((l) => l.includes(FEEDBACK_ID)), false);
@@ -158,7 +161,7 @@ Deno.test("feedback: delete removes row and is idempotent", async () => {
       body: JSON.stringify({
         feedbackId: FEEDBACK_ID,
         feedbackType: "feature_request",
-        title: "More puzzles",
+        title: "More Find a Pair packs",
         message: "Would love trains.",
         consent: true,
       }),

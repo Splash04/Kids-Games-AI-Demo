@@ -1,4 +1,4 @@
-// DEMO: simplified. Uses the demo game catalog (Puzzle) for the paywall snapshot fixture.
+// DEMO: simplified. Uses the demo game catalog (Find a Pair) for the paywall snapshot fixture.
 //
 //  SubscriptionPromptSnapshotTests.swift
 //  KidsGamesAppTests
@@ -31,7 +31,7 @@ struct SubscriptionPromptSnapshotTests {
     }
 
     private var prompt: some View {
-        SubscriptionPromptView(requestedGame: .puzzle)
+        SubscriptionPromptView(requestedGame: .findAPair)
             .environment(services)
             .environment(\.locale, Locale(identifier: "ru"))
             .frame(width: 600, height: 900)

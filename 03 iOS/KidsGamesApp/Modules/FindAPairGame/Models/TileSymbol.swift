@@ -2,7 +2,7 @@
 //  TileSymbol.swift
 //  KidsGamesApp
 //
-//  The set of images used on puzzle tiles (Feature 2). Each symbol carries a
+//  The set of images used on Find a Pair tiles (Feature 2). Each symbol carries a
 //  human-readable name so VoiceOver can announce the hidden image — position
 //  alone gives a blind player no way to identify a match.
 //
@@ -130,7 +130,7 @@ nonisolated struct TileSymbol: Equatable, Sendable {
 }
 
 extension ContentPackService {
-    /// Returns the playable Puzzle tile pool from enabled packs with localized VoiceOver labels.
+    /// Returns the playable Find a Pair tile pool from enabled packs with localized VoiceOver labels.
     /// Always falls back to `TileSymbol.all` if no enabled pack assets are readable on disk.
     func enabledSymbols(for languageCode: String) -> [TileSymbol] {
         var pool: [TileSymbol] = []

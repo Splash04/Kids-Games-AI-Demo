@@ -1,12 +1,14 @@
 ---
 type: Feature
-title: Puzzle game
-description: Pair-matching puzzle levels, state machine, timing, persistence, accessibility, and tests.
-tags: [puzzle, matching, levels, accessibility]
+title: Find a Pair game
+description: Pair-matching card game levels, state machine, timing, persistence, accessibility, and tests.
+tags: [find-a-pair, matching, levels, accessibility]
 generated:
   by: ai:opencode
   at: 2026-08-31T00:00:00Z
 ---
+
+Renamed from `Puzzle` to `Find a Pair` (`KG-171`) so `puzzle` stays free for a future piece-assembly puzzle game.
 
 # Contract
 

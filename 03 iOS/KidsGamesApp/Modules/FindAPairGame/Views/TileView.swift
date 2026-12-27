@@ -2,7 +2,7 @@
 //  TileView.swift
 //  KidsGamesApp
 //
-//  A single flippable puzzle tile. Per the accessibility spec, the tile
+//  A single flippable card tile. Per the accessibility spec, the tile
 //  always announces its hidden image via accessibilityLabel and its state
 //  via accessibilityValue, so VoiceOver players can find matches.
 //
@@ -11,7 +11,7 @@ import SwiftUI
 import UIKit
 
 struct TileView: View {
-    let tile: PuzzleGameLogic.Tile
+    let tile: FindAPairGameLogic.Tile
     var languageCode = "ru"
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -62,9 +62,9 @@ struct TileView: View {
 
     private var accessibilityState: Text {
         switch tile.state {
-        case .faceDown: Text("puzzle.tile.faceDown")
-        case .flipped: Text("puzzle.tile.flipped")
-        case .matched: Text("puzzle.tile.matched")
+        case .faceDown: Text("findapair.tile.faceDown")
+        case .flipped: Text("findapair.tile.flipped")
+        case .matched: Text("findapair.tile.matched")
         }
     }
 

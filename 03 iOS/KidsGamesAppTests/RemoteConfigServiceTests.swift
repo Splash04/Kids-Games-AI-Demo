@@ -1,4 +1,4 @@
-// DEMO: simplified. Uses only the demo game catalog (Puzzle) in assertions.
+// DEMO: simplified. Uses only the demo game catalog (Find a Pair) in assertions.
 //
 //  RemoteConfigServiceTests.swift
 //  KidsGamesAppTests
@@ -59,13 +59,13 @@ private func makeTempCacheURL() -> URL {
 private nonisolated func makeRemoteSchema(
     minVersion: String = "1.0.0",
     ttlSeconds: Int = 3600,
-    puzzleEnabled: Bool = true
+    findAPairEnabled: Bool = true
 ) -> Components.Schemas.RemoteConfig {
     .init(
         minimumSupportedVersion: minVersion,
         ttlSeconds: ttlSeconds,
         features: .init(contentPacks: true, parentInsights: false),
-        games: .init(additionalProperties: ["puzzle": .init(enabled: puzzleEnabled)])
+        games: .init(additionalProperties: ["find_a_pair": .init(enabled: findAPairEnabled)])
     )
 }
 
@@ -84,14 +84,14 @@ struct RemoteConfigTests {
             minimumSupportedVersion: "1.5.0",
             ttlSeconds: 3600,
             features: .init(contentPacks: true, parentInsights: false),
-            disabledGames: [GameID.puzzle.rawValue]
+            disabledGames: [GameID.findAPair.rawValue]
         )
         let snapshot = RemoteConfigSnapshot(config: disabled, appVersion: "1.2.0")
 
         #expect(snapshot.needsUpdateNotice)
-        #expect(!snapshot.isGameEnabled(.puzzle))
+        #expect(!snapshot.isGameEnabled(.findAPair))
         let visible = snapshot.visibleGames(from: GameCatalog.all)
-        #expect(!visible.contains { $0.id == .puzzle })
+        #expect(!visible.contains { $0.id == .findAPair })
         #expect(visible.count == GameCatalog.all.count - 1)
     }
 
@@ -100,7 +100,7 @@ struct RemoteConfigTests {
         defer { try? FileManager.default.removeItem(at: cacheURL.deletingLastPathComponent()) }
 
         let clock = TestClock(Date(timeIntervalSince1970: 1_700_000_000))
-        let counter = FetchCounter(.ok(makeRemoteSchema(minVersion: "1.3.0", ttlSeconds: 3600, puzzleEnabled: false)))
+        let counter = FetchCounter(.ok(makeRemoteSchema(minVersion: "1.3.0", ttlSeconds: 3600, findAPairEnabled: false)))
 
         let store = RemoteConfigStore(
             cacheURL: cacheURL,
@@ -111,7 +111,7 @@ struct RemoteConfigTests {
 
         let first = await store.refresh()
         #expect(counter.value == 1)
-        #expect(!first.isGameEnabled(GameID.puzzle.rawValue))
+        #expect(!first.isGameEnabled(GameID.findAPair.rawValue))
 
         clock.advance(by: 1800)
         _ = await store.refresh()
@@ -121,7 +121,7 @@ struct RemoteConfigTests {
         counter.set(.unavailable(.offline))
         let offline = await store.refresh()
         #expect(counter.value == 2)
-        #expect(!offline.isGameEnabled(GameID.puzzle.rawValue))
+        #expect(!offline.isGameEnabled(GameID.findAPair.rawValue))
 
         clock.advance(by: RemoteConfigStore.maxOfflineAgeSeconds + 60)
         let expired = await store.refresh()
@@ -188,7 +188,7 @@ struct RemoteConfigTests {
             cacheURL: cacheURL,
             appVersion: "1.0.0",
             now: { clock.now() },
-            fetcher: { _ in .ok(makeRemoteSchema(minVersion: "1.4.0", ttlSeconds: 3600, puzzleEnabled: false)) }
+            fetcher: { _ in .ok(makeRemoteSchema(minVersion: "1.4.0", ttlSeconds: 3600, findAPairEnabled: false)) }
         )
         _ = await writer.refresh()
 

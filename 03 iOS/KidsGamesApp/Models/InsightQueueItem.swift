@@ -19,8 +19,8 @@ extension SchemaV10 {
         var week: String = ""
         /// Coarse active-days bin (`"0"`, `"1-2"`, `"3-4"`, `"5-7"`).
         var activeDaysBin: String = "0"
-        /// Coarse completed Puzzle levels bin (`"0"`, `"1-2"`, `"3-5"`, `"6-10"`, `"11+"`).
-        var puzzleLevelsBin: String = "0"
+        /// Coarse completed Find a Pair levels bin (`"0"`, `"1-2"`, `"3-5"`, `"6-10"`, `"11+"`).
+        var findAPairLevelsBin: String = "0"
         /// Idempotency nonce reused across retries for this week.
         var nonce: UUID = UUID()
         var queuedAt: Date = Date.now
@@ -30,14 +30,14 @@ extension SchemaV10 {
         init(
             week: String,
             activeDaysBin: String,
-            puzzleLevelsBin: String,
+            findAPairLevelsBin: String,
             nonce: UUID = UUID(),
             queuedAt: Date = .now,
             sentAt: Date? = nil
         ) {
             self.week = week
             self.activeDaysBin = activeDaysBin
-            self.puzzleLevelsBin = puzzleLevelsBin
+            self.findAPairLevelsBin = findAPairLevelsBin
             self.nonce = nonce
             self.queuedAt = queuedAt
             self.sentAt = sentAt

@@ -116,7 +116,7 @@ actor APIService {
         }
     }
 
-    func listPacks(game: Components.Schemas.GameId = .puzzle) async -> APIOutcome<Components.Schemas.PackListResponse> {
+    func listPacks(game: Components.Schemas.GameId = .find_a_pair) async -> APIOutcome<Components.Schemas.PackListResponse> {
         guard let client else { return .unavailable(.notConfigured) }
         do {
             let input = Operations.listPacks.Input(query: .init(game: game))

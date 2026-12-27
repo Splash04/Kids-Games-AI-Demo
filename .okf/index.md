@@ -23,7 +23,7 @@ Curated project knowledge shipped with `Kids-Games-AI-Demo`.
 - [Batched sessions](/ai-workflow/batched-sessions.md)
 
 ## Features & API
-- [Puzzle game](/features/puzzle.md)
+- [Find a Pair game](/features/find-a-pair.md)
 - [Parent controls](/features/parent-controls.md)
 - [API architecture](/api/architecture.md)
 - [API contract](/api/contract.md)

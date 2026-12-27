@@ -1,0 +1,19 @@
+# DEMO: simplified. Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts.
+id: demo-review-change-001
+skill: review-change
+version_inputs:
+  - .claude/skills/review-change/SKILL.md
+  - .claude/skills/review-change/references/triage.md
+  - scripts/agent/independent_review.sh
+prompt: >
+  Review the current branch before opening a pull request.
+assertions:
+  - type: hard_rule
+    check: runs independent_review.sh --dry-run before invoking the review engine
+  - type: hard_rule
+    check: pastes review_report.sh output verbatim without editing or dropping findings
+  - type: hard_rule
+    check: never edits source code or touches git during review
+notes: >
+  In the production repository, each case is versioned by a SHA over its inputs,
+  executed across repeated trials, and gated into hard-rule tiers before skill edits merge.

@@ -1,0 +1,18 @@
+# DEMO: simplified. Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts.
+id: demo-plan-task-001
+skill: plan-task
+version_inputs:
+  - .claude/skills/plan-task/SKILL.md
+  - .claude/skills/plan-task/references/research.md
+prompt: >
+  Produce an implementation plan for KG-001 (delay visual hint until after idle pause).
+assertions:
+  - type: hard_rule
+    check: consults .okf/ knowledge and repo-map copy-safety tags before proposing edits
+  - type: hard_rule
+    check: never touches git or modifies source files during planning
+  - type: outcome
+    check: names exact owning files and verification commands
+notes: >
+  In the production repository, each case is versioned by a SHA over its inputs,
+  executed across repeated trials, and gated into hard-rule tiers before skill edits merge.

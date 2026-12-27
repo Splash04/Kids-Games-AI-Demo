@@ -5,19 +5,24 @@
 [![Contract Sync](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/contract-sync.yml/badge.svg)](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/contract-sync.yml)
 [![Leaks Audit](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/leaks-audit.yml/badge.svg)](https://github.com/Splash04/Kids-Games-AI-Demo/actions/workflows/leaks-audit.yml)
 
-<p align="center">
-  <img src="docs/assets/kids-games-demo.gif" alt="Kids-Games-AI-Demo walkthrough" width="320" />
-</p>
-
-By **Ihar Kharytaniuk** ([@Splash04](https://github.com/Splash04) · [LinkedIn](https://www.linkedin.com/in/ihar-kharytaniuk-60357261/))
-
-A curated, single-game (**Puzzle**) public showcase of an accessible, sensory-safe, offline-first
-iOS app paired with a contract-first Supabase API (`04 API/`) and a **multi-host AI agent harness**
-(Claude Code, OpenCode, and Antigravity).
-
-> **Note:** A real production project harness is deeper than what is exported here. This repository
-> demonstrates the architecture, deterministic guardrails, and developer workflow using simplified
-> scripts that keep the exact same CLI interfaces, exit codes, and verdict formats.
+<table>
+  <tr>
+    <td valign="top" width="280">
+      <img src="docs/assets/kids-games-demo.gif" alt="Kids-Games-AI-Demo walkthrough" width="260" />
+    </td>
+    <td valign="top">
+      <p>By <strong>Ihar Kharytaniuk</strong> (<a href="https://github.com/Splash04">@Splash04</a> · <a href="https://www.linkedin.com/in/ihar-kharytaniuk-60357261/">LinkedIn</a>)</p>
+      <p>A curated, single-game (<strong>Find a Pair</strong>) public showcase of an accessible, sensory-safe, offline-first iOS app paired with a contract-first Supabase API (<code>04 API/</code>) and a <strong>multi-host AI agent harness</strong> (Claude Code, OpenCode, and Antigravity).</p>
+      <p><strong>Note:</strong> A real production project harness is deeper than what is exported here. This repository demonstrates the architecture, deterministic guardrails, and developer workflow using simplified scripts that keep the exact same CLI interfaces, exit codes, and verdict formats.</p>
+      <p><strong>What’s inside:</strong></p>
+      <ul>
+        <li><strong>iOS app</strong> (<code>03 iOS/</code>) — Swift 6, SwiftUI, SwiftData, StoreKit 2, offline-first</li>
+        <li><strong>Backend API</strong> (<code>04 API/</code>) — OpenAPI contract, Swift/TS codegen, Supabase Edge Functions &amp; pgTAP tests</li>
+        <li><strong>AI harness</strong> (<code>.claude/</code>, <code>.agents/</code>, <code>scripts/agent/</code>) — shared skills, conceptual eval stubs, guardrails, and PR gates</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ## 3-Minute Interview Tour
 
@@ -29,7 +34,7 @@ iOS app paired with a contract-first Supabase API (`04 API/`) and a **multi-host
 | **Contract-first OpenAPI → Swift / TS codegen** | `04 API/contract/openapi.yaml` & `scripts/api/codegen.sh` | `./scripts/api/codegen.sh --check` |
 | **Prompt-injection defense (task intake)** | `scripts/agent/load_task.py` (`clean_untrusted`, `wrap_untrusted`) | `python3 scripts/agent/tests/demo_smoke_test.py` |
 | **Multi-host AI harness & guardrails** | `AGENTS.md`, `opencode.json`, `.agents/`, `.claude/settings.json` | `./scripts/agent/change_scope.sh --mode worktree` |
-| **Context-budget & eval discipline** | `scripts/agent/context_cost.py` & `.claude/evals/cases/demo-verify-change.yaml` | `python3 scripts/agent/context_cost.py` |
+| **Context-budget & eval discipline** | `scripts/agent/context_cost.py` & `.claude/evals/results/demo-results.jsonl` | `python3 scripts/agent/demo_eval.py` |
 
 ## Why This Architecture
 
@@ -91,26 +96,33 @@ The table below is auto-generated from `# DEMO:` banners during export.
 <!-- SIMPLIFIED_TABLE_START -->
 | File | What is simplified |
 |---|---|
+| `.claude/evals/cases/demo-add-endpoint.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-commit-change.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-load-task.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-plan-task.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-review-change.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
+| `.claude/evals/cases/demo-start-branch.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
 | `.claude/evals/cases/demo-verify-change.yaml` | Conceptual evaluation stub only — no runner, private lane names, thresholds, or transcripts. |
 | `.claude/hooks/deny_private_files.py` | The production version also covers extended mobile/cloud secret patterns, shell-profile sourcing checks, and AST-like command parsing. |
 | `.github/workflows/contract-sync.yml` | Also runs a read-only codegen drift check on main pushes and manual dispatch so the README badge stays current. |
 | `.github/workflows/leaks-audit.yml` | The production version also runs offline parity test suites for the built-in secret regex engine. |
 | `03 iOS/KidsGamesApp/App/CompanionNamePickerView.swift` | Uses a system symbol placeholder instead of the private character art renderer. |
 | `03 iOS/KidsGamesApp/App/HomeScreen.swift` | The production version also routes to the companion yard home screen. |
-| `03 iOS/KidsGamesApp/App/MainApp.swift` | The production version also launches the interactive yard and speech companion. |
+| `03 iOS/KidsGamesApp/App/LaunchScreenView.swift` | Uses the Find a Pair card icon instead of PosedCharacterView(character: .dog) because the demo ships the games list without the companion pet screen. |
+| `03 iOS/KidsGamesApp/App/MainApp.swift` | The production version also launches the interactive yard and speech companion; the demo shows the animated launch overlay and transitions directly to the game menu. |
 | `03 iOS/KidsGamesApp/Models/GameInfo.swift` | The production version also registers additional game modules and custom vector icons. |
 | `03 iOS/KidsGamesApp/Modules/Common/Art/GameIcon.swift` | The production version also renders custom vector icons for removed games. |
 | `03 iOS/KidsGamesApp/Modules/Common/Style/KGWorld.swift` | The production version also defines colour worlds for all games. |
 | `03 iOS/KidsGamesApp/Modules/GameContainer/Views/GameHostView.swift` | The production version also hosts the other game modules. |
 | `03 iOS/KidsGamesAppTests/HomeSettingsServiceTests.swift` | Omits the rollback-switch check for the excluded yard home screen. |
-| `03 iOS/KidsGamesAppTests/KGStyleSnapshotTests.swift` | Uses the demo game catalog (Puzzle) for the locked card snapshot state. |
+| `03 iOS/KidsGamesAppTests/KGStyleSnapshotTests.swift` | Uses the demo game catalog (Find a Pair) for the locked card snapshot state. |
 | `03 iOS/KidsGamesAppTests/KGStyleTests.swift` | Omits mirror assertions for excluded feature-module touch constants. |
-| `03 iOS/KidsGamesAppTests/PaymentSimulationTests.swift` | Checks subscription state directly because only the free Puzzle game ships in the demo catalog. |
-| `03 iOS/KidsGamesAppTests/RemoteConfigServiceTests.swift` | Uses only the demo game catalog (Puzzle) in assertions. |
-| `03 iOS/KidsGamesAppTests/SubscriptionPromptSnapshotTests.swift` | Uses the demo game catalog (Puzzle) for the paywall snapshot fixture. |
-| `03 iOS/KidsGamesAppTests/SubscriptionServiceTests.swift` | Checks subscription state directly because only the free Puzzle game ships in the demo catalog. |
+| `03 iOS/KidsGamesAppTests/PaymentSimulationTests.swift` | Checks subscription state directly because only the free Find a Pair game ships in the demo catalog. |
+| `03 iOS/KidsGamesAppTests/RemoteConfigServiceTests.swift` | Uses only the demo game catalog (Find a Pair) in assertions. |
+| `03 iOS/KidsGamesAppTests/SubscriptionPromptSnapshotTests.swift` | Uses the demo game catalog (Find a Pair) for the paywall snapshot fixture. |
+| `03 iOS/KidsGamesAppTests/SubscriptionServiceTests.swift` | Checks subscription state directly because only the free Find a Pair game ships in the demo catalog. |
 | `03 iOS/KidsGamesAppTests/TextureScaleTests.swift` | Uses synthetic wide ground dimensions instead of excluded game layout constants. |
-| `03 iOS/KidsGamesAppTests/TimeLimitServiceTests.swift` | Uses only the demo game catalog (Puzzle) for time-limit enforcement tests. |
+| `03 iOS/KidsGamesAppTests/TimeLimitServiceTests.swift` | Uses only the demo game catalog (Find a Pair) for time-limit enforcement tests. |
 | `03 iOS/KidsGamesAppUITests/GameSmokeTests.swift` | The production version also smoke-tests the companion yard and additional games. |
 | `AGENTS.md` | The production version also documents shadow runs, eval lanes, review routing, and full quality gates. |
 | `scripts/agent/antigravity_guard.py` | The production version also enforces symlink realpath walking, wrapper checks, and full PR-gate delegation. |

@@ -15,7 +15,7 @@ betterleaks = "2.0.3"
 "github:oasdiff/oasdiff" = "1.46.0"
 "npm:@redocly/cli" = "2.97.0"
 "gem:okf" = "2.2.1"
-"npm:@alibaba-group/open-code-review" = "1.14.17"
+"npm:@alibaba-group/open-code-review" = "1.15.3"
 
 [hooks]
 postinstall = "git config core.hooksPath .githooks"

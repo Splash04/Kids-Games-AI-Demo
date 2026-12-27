@@ -20,7 +20,7 @@ extension Components {
         public typealias IsoWeek = Swift.String
         /// - Remark: Generated from `#/components/schemas/GameId`.
         @frozen public enum GameId: String, Codable, Hashable, Sendable, CaseIterable {
-            case puzzle = "puzzle"
+            case find_a_pair = "find_a_pair"
         }
         /// - Remark: Generated from `#/components/schemas/PackId`.
         public typealias PackId = Swift.String
@@ -751,7 +751,7 @@ extension Components {
         /// - Remark: Generated from `#/components/schemas/InsightMetric`.
         @frozen public enum InsightMetric: String, Codable, Hashable, Sendable, CaseIterable {
             case activeDays = "activeDays"
-            case puzzleLevels = "puzzleLevels"
+            case findAPairLevels = "findAPairLevels"
         }
         /// - Remark: Generated from `#/components/schemas/ActiveDaysInsightItem`.
         public struct ActiveDaysInsightItem: Codable, Hashable, Sendable {
@@ -802,15 +802,15 @@ extension Components {
                 ])
             }
         }
-        /// - Remark: Generated from `#/components/schemas/PuzzleLevelsInsightItem`.
-        public struct PuzzleLevelsInsightItem: Codable, Hashable, Sendable {
-            /// - Remark: Generated from `#/components/schemas/PuzzleLevelsInsightItem/metric`.
+        /// - Remark: Generated from `#/components/schemas/FindAPairLevelsInsightItem`.
+        public struct FindAPairLevelsInsightItem: Codable, Hashable, Sendable {
+            /// - Remark: Generated from `#/components/schemas/FindAPairLevelsInsightItem/metric`.
             @frozen public enum metricPayload: String, Codable, Hashable, Sendable, CaseIterable {
-                case puzzleLevels = "puzzleLevels"
+                case findAPairLevels = "findAPairLevels"
             }
-            /// - Remark: Generated from `#/components/schemas/PuzzleLevelsInsightItem/metric`.
-            public var metric: Components.Schemas.PuzzleLevelsInsightItem.metricPayload
-            /// - Remark: Generated from `#/components/schemas/PuzzleLevelsInsightItem/bin`.
+            /// - Remark: Generated from `#/components/schemas/FindAPairLevelsInsightItem/metric`.
+            public var metric: Components.Schemas.FindAPairLevelsInsightItem.metricPayload
+            /// - Remark: Generated from `#/components/schemas/FindAPairLevelsInsightItem/bin`.
             @frozen public enum binPayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case _0 = "0"
                 case _1_hyphen_2 = "1-2"
@@ -818,16 +818,16 @@ extension Components {
                 case _6_hyphen_10 = "6-10"
                 case _11_plus_ = "11+"
             }
-            /// - Remark: Generated from `#/components/schemas/PuzzleLevelsInsightItem/bin`.
-            public var bin: Components.Schemas.PuzzleLevelsInsightItem.binPayload
-            /// Creates a new `PuzzleLevelsInsightItem`.
+            /// - Remark: Generated from `#/components/schemas/FindAPairLevelsInsightItem/bin`.
+            public var bin: Components.Schemas.FindAPairLevelsInsightItem.binPayload
+            /// Creates a new `FindAPairLevelsInsightItem`.
             ///
             /// - Parameters:
             ///   - metric:
             ///   - bin:
             public init(
-                metric: Components.Schemas.PuzzleLevelsInsightItem.metricPayload,
-                bin: Components.Schemas.PuzzleLevelsInsightItem.binPayload
+                metric: Components.Schemas.FindAPairLevelsInsightItem.metricPayload,
+                bin: Components.Schemas.FindAPairLevelsInsightItem.binPayload
             ) {
                 self.metric = metric
                 self.bin = bin
@@ -839,11 +839,11 @@ extension Components {
             public init(from decoder: any Swift.Decoder) throws {
                 let container = try decoder.container(keyedBy: CodingKeys.self)
                 self.metric = try container.decode(
-                    Components.Schemas.PuzzleLevelsInsightItem.metricPayload.self,
+                    Components.Schemas.FindAPairLevelsInsightItem.metricPayload.self,
                     forKey: .metric
                 )
                 self.bin = try container.decode(
-                    Components.Schemas.PuzzleLevelsInsightItem.binPayload.self,
+                    Components.Schemas.FindAPairLevelsInsightItem.binPayload.self,
                     forKey: .bin
                 )
                 try decoder.ensureNoAdditionalProperties(knownKeys: [
@@ -856,8 +856,8 @@ extension Components {
         @frozen public enum InsightItem: Codable, Hashable, Sendable {
             /// - Remark: Generated from `#/components/schemas/InsightItem/ActiveDaysInsightItem`.
             case activeDays(Components.Schemas.ActiveDaysInsightItem)
-            /// - Remark: Generated from `#/components/schemas/InsightItem/PuzzleLevelsInsightItem`.
-            case puzzleLevels(Components.Schemas.PuzzleLevelsInsightItem)
+            /// - Remark: Generated from `#/components/schemas/InsightItem/FindAPairLevelsInsightItem`.
+            case findAPairLevels(Components.Schemas.FindAPairLevelsInsightItem)
             public enum CodingKeys: String, CodingKey {
                 case metric
             }
@@ -870,8 +870,8 @@ extension Components {
                 switch discriminator {
                 case "activeDays":
                     self = .activeDays(try .init(from: decoder))
-                case "puzzleLevels":
-                    self = .puzzleLevels(try .init(from: decoder))
+                case "findAPairLevels":
+                    self = .findAPairLevels(try .init(from: decoder))
                 default:
                     throw Swift.DecodingError.unknownOneOfDiscriminator(
                         discriminatorKey: CodingKeys.metric,
@@ -884,7 +884,7 @@ extension Components {
                 switch self {
                 case let .activeDays(value):
                     try value.encode(to: encoder)
-                case let .puzzleLevels(value):
+                case let .findAPairLevels(value):
                     try value.encode(to: encoder)
                 }
             }

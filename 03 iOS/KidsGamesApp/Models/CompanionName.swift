@@ -11,11 +11,38 @@ import Foundation
 nonisolated enum CompanionName {
     static let maxLength = 14
 
-    /// Famous film and cartoon dogs, in the order the picker shows them.
+    /// Famous film and cartoon dogs, in the order the picker shows them (English defaults).
     static let famous = [
-        "Бим", "Шарик", "Мухтар", "Рекс", "Хатико", "Лесси", "Бетховен",
-        "Балто", "Белка", "Стрелка", "Каштанка", "Барбос", "Лаки"
+        "Buddy", "Max", "Charlie", "Rex", "Hachiko", "Lassie", "Beethoven",
+        "Balto", "Bella", "Daisy", "Milo", "Cooper", "Lucky"
     ]
+
+    /// String catalog keys for the suggested names, matching `famous` order.
+    static let famousKeys = [
+        "name.famous.bim", "name.famous.sharik", "name.famous.mukhtar", "name.famous.rex",
+        "name.famous.hachiko", "name.famous.lassie", "name.famous.beethoven", "name.famous.balto",
+        "name.famous.belka", "name.famous.strelka", "name.famous.kashtanka", "name.famous.barbos",
+        "name.famous.lucky"
+    ]
+
+    /// Suggested dog names localized for `locale`, in the order the picker shows them.
+    static func famous(in locale: Locale, bundle: Bundle = .main) -> [String] {
+        // Resolve the locale's .lproj bundle once so in-app language switching and tests return the
+        // requested language regardless of the system locale without 13× filesystem lookups.
+        let localizedBundle: Bundle?
+        if let lang = locale.language.languageCode?.identifier,
+           let path = bundle.path(forResource: lang, ofType: "lproj") {
+            localizedBundle = Bundle(path: path)
+        } else {
+            localizedBundle = nil
+        }
+        return famousKeys.map { key in
+            if let localizedBundle {
+                return localizedBundle.localizedString(forKey: key, value: nil, table: nil)
+            }
+            return String(localized: String.LocalizationValue(key), bundle: bundle, locale: locale)
+        }
+    }
 
     /// The trimmed name when it is 1 to 14 Cyrillic or Latin letters, spaces and hyphens with at least
     /// one letter and no double space; nil otherwise.

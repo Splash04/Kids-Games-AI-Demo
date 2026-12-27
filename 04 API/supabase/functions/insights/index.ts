@@ -30,7 +30,7 @@ export type InsightsAcceptedResponse =
 
 export const METRIC_BINS: Record<InsightMetric, readonly string[]> = {
   activeDays: ["0", "1-2", "3-4", "5-7"],
-  puzzleLevels: ["0", "1-2", "3-5", "6-10", "11+"],
+  findAPairLevels: ["0", "1-2", "3-5", "6-10", "11+"],
 };
 
 export const RETENTION_DAYS = 56;

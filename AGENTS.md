@@ -6,7 +6,7 @@ architecture, design, engineering, and workflow knowledge lives in `.okf/`.
 
 ## What this project is
 
-A curated, single-game (**Puzzle**) showcase of an accessible, sensory-safe, offline-first Apple
+A curated, single-game (**Find a Pair**) showcase of an accessible, sensory-safe, offline-first Apple
 app paired with a contract-first Supabase API (`04 API/`) and a multi-host AI agent harness
 (Claude Code, OpenCode, and Antigravity).
 
@@ -16,7 +16,7 @@ TypeScript/Deno Edge Functions, Postgres + Row Level Security, and pgTAP.
 ## Structure
 
 ```text
-03 iOS/                Xcode project, Puzzle module, container, parent controls, and tests
+03 iOS/                Xcode project, Find a Pair module, container, parent controls, and tests
 04 API/                OpenAPI contract, migrations, Edge Functions, pgTAP & Deno tests
 .okf/                  Curated searchable project knowledge
 .claude/skills/        Reusable agent task procedures

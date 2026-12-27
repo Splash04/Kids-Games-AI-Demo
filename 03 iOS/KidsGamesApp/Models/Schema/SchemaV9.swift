@@ -271,7 +271,7 @@ extension SchemaV9 {
         #Unique<InstalledContentPack>([\.packID])
 
         var packID: String = ""
-        var gameID: String = "puzzle"
+        var gameID: String = "find_a_pair"
         var version: Int = 1
         var tier: String = "free"
         var sizeBytes: Int = 0
@@ -282,7 +282,7 @@ extension SchemaV9 {
 
         init(
             packID: String,
-            gameID: String = "puzzle",
+            gameID: String = "find_a_pair",
             version: Int,
             tier: String,
             sizeBytes: Int,
@@ -309,7 +309,7 @@ extension SchemaV9 {
 
         var week: String = ""
         var activeDaysBin: String = "0"
-        var puzzleLevelsBin: String = "0"
+        var findAPairLevelsBin: String = "0"
         var nonce: UUID = UUID()
         var queuedAt: Date = Date.now
         var sentAt: Date?
@@ -317,14 +317,14 @@ extension SchemaV9 {
         init(
             week: String,
             activeDaysBin: String,
-            puzzleLevelsBin: String,
+            findAPairLevelsBin: String,
             nonce: UUID = UUID(),
             queuedAt: Date = .now,
             sentAt: Date? = nil
         ) {
             self.week = week
             self.activeDaysBin = activeDaysBin
-            self.puzzleLevelsBin = puzzleLevelsBin
+            self.findAPairLevelsBin = findAPairLevelsBin
             self.nonce = nonce
             self.queuedAt = queuedAt
             self.sentAt = sentAt

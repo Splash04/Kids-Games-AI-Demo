@@ -118,7 +118,7 @@ Deno.test("config: returns assembled config with defaults and db overrides", asy
         { key: "minimum_supported_version", value: "1.1.0" },
         { key: "ttl_seconds", value: 1800 },
         { key: "features", value: { contentPacks: false } },
-        { key: "games", value: { puzzle: { enabled: true } } },
+        { key: "games", value: { find_a_pair: { enabled: true } } },
       ]),
     logger,
   });
@@ -128,7 +128,7 @@ Deno.test("config: returns assembled config with defaults and db overrides", asy
     minimumSupportedVersion: "1.1.0",
     ttlSeconds: 1800,
     features: { contentPacks: false, parentInsights: true },
-    games: { puzzle: { enabled: true } },
+    games: { find_a_pair: { enabled: true } },
   });
 
   const logEntry = JSON.parse(lines[0]);
@@ -143,13 +143,13 @@ Deno.test("config: ignores invalid rows and falls back to defaults", () => {
     { key: "minimum_supported_version", value: "not-semver" },
     { key: "ttl_seconds", value: 10 },
     { key: "features", value: { contentPacks: "yes" } },
-    { key: "games", value: { puzzle: { enabled: "maybe" } } },
+    { key: "games", value: { find_a_pair: { enabled: "maybe" } } },
   ]);
   assertEquals(cfg, {
     minimumSupportedVersion: "1.0.0",
     ttlSeconds: 3600,
     features: { contentPacks: true, parentInsights: true },
-    games: { puzzle: { enabled: true }, bubbleGarden: { enabled: true } },
+    games: { find_a_pair: { enabled: true }, bubbleGarden: { enabled: true } },
   });
 });
 

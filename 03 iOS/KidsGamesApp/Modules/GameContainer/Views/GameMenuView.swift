@@ -71,7 +71,7 @@ struct GameMenuView: View {
             content: {
                 PINGateView {
                     ParentControlsView(onOpenPaywall: {
-                        pendingSubscriptionPromptGame = .puzzle
+                        pendingSubscriptionPromptGame = .findAPair
                         showParentControls = false
                     })
                 }
